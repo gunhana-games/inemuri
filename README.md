@@ -4,7 +4,7 @@
 長押しで目を閉じると眠気が下がる。でも、先生に見られたらアウト。当てられたら、すぐに答えろ。時間割は、終わらない。
 ブラウザで遊べる無料ゲームです。
 
-▶ **遊ぶ：https://gunhana-games.github.io/inemuri/**
+▶ **遊ぶ：https://gunhana.com/inemuri/**
 
 ## ファイル
 
