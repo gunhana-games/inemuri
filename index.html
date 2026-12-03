@@ -347,6 +347,10 @@
   .shareNote { font-size: 13px; line-height: 1.5; max-width: min(440px, 100%); }
   .shareNote:empty { display: none; }
   .authorX { color: #fff; font-size: 14px; font-weight: bold; text-decoration: none; padding: 8px 18px; border: 2px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(0,0,0,.35); }
+  /* ほかのゲーム（入口サイト）と作者のXへの小さなリンク */
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  #startScreen .links { margin-top: 14px; }   /* 「授業を受ける」と押し間違えないように離す */
+  .moreGames { color: #ffd84d; font-size: 14px; font-weight: bold; text-decoration: none; padding: 8px 18px; border: 2px solid #ffd84d; border-radius: 999px; background: rgba(0,0,0,.35); }
   #shareModal { z-index: 10; background: rgba(10,8,6,.85); }
   #sharePanel { width: min(420px, 100%); max-height: 100%; overflow-y: auto; background: #fbf7ea; color: #2a2520; border: 3px solid #222; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   #sharePanel img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #cfc8b4; }
@@ -433,6 +437,7 @@
   <label>先生に呼ばれる名前<br><input id="nameInput" maxlength="6" value="山田"><span class="nameNote">6文字まで</span></label>
   <button id="startBtn">授業を受ける</button>
   <div class="titleRecord" id="titleRecord"></div>
+  <div class="links"><a class="moreGames" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
   <div id="devPanel" class="hidden"></div>
 </div>
 <div class="overlay ui hidden" id="pauseScreen">
@@ -456,7 +461,10 @@
     <button id="openShareBtn">結果をシェア</button>
     <button id="retryBtn" class="sub">もう一回</button>
   </div>
-  <a class="authorX" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX　@gunhana_games</a>
+  <div class="links">
+    <a class="moreGames" href="https://gunhana.com/">ほかのゲームも遊ぶ</a>
+    <a class="authorX" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX</a>
+  </div>
 </div>
 <div class="overlay ui hidden" id="shareModal">
   <div id="sharePanel">
