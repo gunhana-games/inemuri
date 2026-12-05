@@ -491,7 +491,7 @@ document.getElementById('titleText').textContent = TITLE;
 
 // ===== 調整用の数値 =====
 const P = {
-  lessonSec: 60,          // 1時限の長さ（秒）
+  lessonSec: 50,          // 1時限の長さ（秒）。当てられて答えている間は止まる
   sleepStart: 20,         // 始めの眠気
   sleepUp: 5.5,           // 目を開けているとき、1秒に増える眠気（時限が進むと増える）
   tempoGrow: 0.065,       // テンポ：1時限ごとに、眠気のたまる速さ・先生やイベントの進む速さが、これだけ（倍）速くなる。上限なし
@@ -532,9 +532,9 @@ const P = {
   safeWake: 3, safeWakeMax: 8,   // セーフで下がる眠気（1回目3、連続するたび+1、最大8）
   bossRewardSleep: 40,    // 学年主任の授業を乗り切ったときに下がる眠気
   bossTimeMul: 1.5,       // 学年主任の授業の長さ（ふつうの授業の何倍か）
-  bossPatrolAt: [25, 48], // 学年主任が見回りに来る時刻（授業の何秒目から。先生が黒板を向いているときに始まる）
+  bossPatrolAt: [20, 39], // 学年主任が見回りに来る時刻（授業の何秒目から。先生が黒板を向いているときに始まる）
   bossEntrySpeed: 280,    // 学年主任がドアから教壇まで歩く速さ（1秒に進む距離）
-  bossEndAt: 72,          // 学年主任が「えー、では最後に……」と言い出す時刻（秒）
+  bossEndAt: 60,          // 学年主任が「えー、では最後に……」と言い出す時刻（秒）
   bossEndWarn: 2.4,       // 終わりのチャイム（予兆）から「起立！」までの時間（秒）
   standSec: 0.8,          // 「起立！」から、立つ（押す）までの猶予（秒）
   soldOutRate: 0.3,       // 購買のコーヒーが売り切れの確率
@@ -1262,11 +1262,12 @@ function setupPeriod() {
   if (!DEV.event) {
     const n = S.period === 1 ? 1 : Math.min(P.eventsMax, 2 + Math.floor((S.period - 2) / P.eventsGrowEvery));
     for (let i = 0; i < n; i++) {
-      const at = 12 + (38 / n) * i + rand(0, 38 / n * 0.6);
+      const span = P.lessonSec - 22;   // イベントを置く範囲（授業の始め12秒〜終わりの10秒前）
+      const at = 12 + (span / n) * i + rand(0, span / n * 0.6);
       S.evQ.push(Math.random() < P.eventRate ? { at, ev: true } : { at, chat: true });
     }
   }
-  S.spookyAt = S.spooky ? [rand(8, 18), rand(24, 34), rand(40, 52)] : null;   // 怪談を聞いたあとの物音
+  S.spookyAt = S.spooky ? [0.15, 0.45, 0.75].map((f) => P.lessonSec * f + rand(0, P.lessonSec * 0.15)) : null;   // 怪談を聞いたあとの物音
   S.warmT = 0; S.lullT = 0;
   // 理科は理科室、音楽は音楽室へ移動する（部屋が変わるときだけ作り直す）
   const room = roomOf(sub);
