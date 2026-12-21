@@ -368,6 +368,85 @@
   .card .rank { display: inline-block; background: #222; color: #ffd75e; border-radius: 999px; padding: 4px 14px; font-weight: bold; font-size: 15px; }
   .card .best { font-size: 12px; color: #888; margin-top: 8px; }
   .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* ===== 月額メンバーのおまけ ===== */
+  /* 最初の画面：おまけの欄と合言葉の入口が入るので、低い画面ではスクロールできるようにする（中身が少ないときは、今までどおり真ん中） */
+  #startScreen { justify-content: flex-start; overflow-y: auto; }
+  #startScreen > h1 { margin-top: auto; }
+  #startScreen::after { content: ""; margin-bottom: auto; }
+  @media (max-height: 700px) { #startScreen { gap: 10px; } #startScreen h1 { font-size: 34px; } #startScreen > p { line-height: 1.6; } }
+  /* 結果画面：応援欄（おまけの表）が長いので、上から並べてスクロールできるようにする（短いときは、今までどおり下に寄せる） */
+  #endScreen { justify-content: flex-start; }
+  #endCard { margin-top: auto; flex: none; }
+  /* 机まわりの着せかえ・時間割を選ぶ小さな丸いボタン。合言葉なしの人には、点線と ★ で「メンバー限定」と見せる */
+  #perks { display: flex; flex-direction: column; align-items: center; gap: 5px; width: min(400px, 100%); }
+  #perks .pLabel { font-size: 12px; opacity: .85; }
+  #perks .pLabel b { color: #ffd84d; }
+  #perks .pRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 4px; }
+  #perks button { font-size: 13px; padding: 5px 12px; border: 2px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(0,0,0,.35); color: #fff; }
+  #perks button.on { background: #fff; border-color: #fff; color: #222; }
+  #perks button.lock { border-style: dashed; border-color: #ffd84d; color: #ffd84d; }
+  #perkNote { font-size: 13px; line-height: 1.6; color: #ffd84d; }
+  #perkNote:empty { display: none; }
+  /* 合言葉の入口（共通ファイルが出す）：暗い背景でも読める色にする。入力欄は、打てる・貼り付けられるようにする */
+  #startScreen [data-gh-member] { color: #f3ecdf; flex: none; }
+  #startScreen .gh-mem-box { background: #fffaf0; color: #5b4a38; }
+  #startScreen .gh-mem-now p { color: #ffd84d; }
+  #startScreen .gh-mem-open { background: rgba(255,250,242,.92); padding: 4px 12px; }
+  .overlay .gh-sup-code input { width: auto; margin-top: 0; text-align: left; }
+  .overlay input, .gh-support input, .gh-member input { -webkit-user-select: text; user-select: text; touch-action: manipulation; }
+  /* 美術（デッサンの進み具合）・家庭科（なべ）の札：時間割の右、ガムの札と同じ並び */
+  #artTag, #potTag { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 2px 10px; border-radius: 10px; border: 2px solid #222; background: #fbf7ea; color: #2a2520; font-size: 12px; font-weight: 900; }
+  #artTag i, #potTag i { display: block; width: 64px; height: 8px; border-radius: 4px; background: #d9d2c0; overflow: hidden; }
+  #artTag b, #potTag b { display: block; width: 0; height: 100%; background: #2a2520; }
+  #artTag.done { background: #8fe0a0; }
+  #potTag b { background: #e0413a; }
+  #potTag.hot { background: #ffd0c8; border-color: #e0413a; animation: shake .12s linear infinite; }
+  /* 美術の問題：2色の絵の具 */
+  .paints { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 900; }
+  .paints i { display: block; width: 62px; height: 54px; border: 3px solid #222; border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; box-shadow: inset -6px -6px 0 rgba(0,0,0,.12); }
+  /* 家庭科の問題：フライパンのホットケーキ・キッチンタイマー */
+  .fpan { position: relative; width: 150px; height: 110px; }
+  .fpan::before { content: ""; position: absolute; left: 0; top: 6px; width: 104px; height: 98px; border-radius: 50%; background: #2b2b2e; border: 4px solid #111; }
+  .fpan::after { content: ""; position: absolute; left: 104px; top: 46px; width: 46px; height: 14px; border-radius: 0 7px 7px 0; background: #111; }
+  .fpan i { position: absolute; left: 16px; top: 22px; width: 72px; height: 66px; border-radius: 50%; border: 2px solid rgba(0,0,0,.35); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14); z-index: 1; }
+  .ktimer { padding: 10px 14px 12px; border: 4px solid #222; border-radius: 14px; background: #f1efe8; }
+  .ktimer b { display: block; min-width: 118px; padding: 2px 10px; border-radius: 6px; background: #c9d6b8; border: 2px solid #222; font: 900 36px/1.2 "Courier New", monospace; letter-spacing: 2px; text-align: center; color: #222; }
+  .ktimer span { display: block; margin-top: 5px; font-size: 11px; font-weight: 900; text-align: center; color: #666; }
+  /* 机の上の画用紙（デッサン）と、返ってきた絵・できた写真 */
+  .sheet3 { background: #fdfcf6; box-shadow: 0 0 0 5px #b98a58, 0 0 0 7px #8a5a33; }
+  .sheet3 canvas { position: absolute; left: 0; top: 0; width: 300px; height: 360px; }
+  .pencil { position: absolute; left: 0; top: 0; width: 13px; height: 130px; margin: -130px 0 0 -6px; transform-origin: 50% 100%; clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%); background: linear-gradient(#e98a9a 0 7%, #c9ced2 7% 12%, transparent 12% 84%, #f0d3a4 84% 95%, #2b2622 95%), linear-gradient(90deg, #2f7a4c 0 30%, #58b07a 30% 65%, #276540 65%); }
+  #sheet { position: absolute; left: 50%; top: max(12px, 4%); z-index: 8; pointer-events: none; opacity: 0; transform: translateX(-50%) translateY(-30px) rotate(-10deg); transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+  #sheet.on { opacity: 1; transform: translateX(-50%) rotate(-3deg); }
+  #sheet.draw img { display: block; height: min(32vh, 250px); border: 6px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  #sheet.photoSheet { top: 24%; }
+  #sheet.photoSheet > div { width: min(320px, 78vw); padding: 10px 10px 6px; background: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
+  #sheet svg { display: block; width: 100%; height: auto; }
+  #sheet p { padding-top: 5px; font: 700 14px "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: 4px; text-align: center; color: #4a4038; }
+  .foam { transform-origin: 50% 50%; opacity: 0; clip-path: inset(0 0 100% 0); transition: opacity .2s, clip-path .7s ease-out; }
+  .f > svg { display: block; }
+  .foam.on { opacity: 1; clip-path: inset(0 0 0 0); }
+  .lens { border-radius: 50%; background: radial-gradient(circle at 36% 32%, #cfe8ff 0 3px, transparent 4px), radial-gradient(circle, #24345c 0 6px, #0e1428 7px 9px, #55555c 10px 11px, #1a1a1d 12px); }
+  /* 机まわりの着せかえ */
+  .breath { animation: breath 2.8s ease-in-out infinite alternate; }
+  @keyframes breath { from { transform: scale3d(1, 1, 1); } to { transform: scale3d(1.03, 1.1, 1.02); } }
+  .penlight { border-radius: 4px; animation: penlight 6s linear infinite; }
+  @keyframes penlight { 0%, 100% { background: #ff7fb5; box-shadow: 0 0 9px 3px rgba(255,110,170,.75); } 33% { background: #8fd3ff; box-shadow: 0 0 9px 3px rgba(110,190,255,.75); } 66% { background: #c9a2ff; box-shadow: 0 0 9px 3px rgba(180,130,255,.75); } }
+  .alarmF { background: linear-gradient(#2b2622, #2b2622) 50% 32% / 1.4px 6px no-repeat, linear-gradient(#2b2622, #2b2622) 62% 50% / 5px 1.4px no-repeat, radial-gradient(circle, #2b2622 0 1px, #fffdf4 1.3px 7px, #d8463c 7.6px); }
+  #deskView { position: relative; width: 210px; height: 118px; margin: 2px 0 6px; perspective: 520px; border-radius: 12px; background: radial-gradient(ellipse at 50% 70%, #8a765a, #4a3f33 75%); overflow: hidden; }
+  #deskView .deskModel { left: 50%; top: 66%; transform: rotateX(-34deg) rotateY(-16deg) scale3d(1.8, 1.8, 1.8); }
+  /* 美術室・調理室 */
+  .floor.paint { background: radial-gradient(circle at 18% 30%, rgba(224,72,62,.5) 0 5px, transparent 6px) 0 0 / 230px 190px, radial-gradient(circle at 64% 72%, rgba(63,111,208,.45) 0 6px, transparent 7px) 0 0 / 310px 260px, radial-gradient(circle at 80% 20%, rgba(242,207,58,.55) 0 4px, transparent 5px) 0 0 / 270px 210px, repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 60px), linear-gradient(#a9764a, #8c5e38); }
+  .wheel { background: #fbfaf4; border: 4px solid #6b4a2b; padding: 4px 6px; }
+  .wheel b { display: block; font-size: 11px; color: #333; text-align: center; }
+  .wheel i { display: block; width: 62px; height: 62px; margin: 3px auto 0; border-radius: 50%; background: radial-gradient(circle, #fbfaf4 0 34%, transparent 35%), conic-gradient(#e0483e, #f08a2c, #f2cf3a, #8cc63f, #3f9e55, #3fb8c8, #3f6fd0, #6a4fc0, #b04fb8, #e0483e); }
+  .wheel .foods { display: grid; justify-items: center; gap: 4px; padding-top: 4px; }
+  .wheel .foods i { width: 54px; height: 17px; margin: 0; border-radius: 4px; }
+  .frame { border: 6px solid #8a5a33; box-shadow: inset 0 0 0 3px #f4efe0; }
+  .steam { border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 68%); opacity: 0; animation: steam 1.8s ease-out infinite; }
+  @keyframes steam { 0% { opacity: 0; margin-top: 0; } 25% { opacity: .8; } 100% { opacity: 0; margin-top: -26px; } }
+  .flame { background: linear-gradient(rgba(150,215,255,.75), #4f9df0 45%, #2c5fd0); clip-path: polygon(0 100%, 3% 45%, 9% 8%, 15% 50%, 20% 60%, 27% 0, 34% 52%, 41% 58%, 50% 4%, 59% 58%, 66% 52%, 73% 0, 80% 60%, 85% 50%, 91% 8%, 97% 45%, 100% 100%); animation: flame .14s ease-in-out infinite alternate; }
+  @keyframes flame { from { opacity: .8; } to { opacity: 1; } }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -390,6 +469,8 @@
       <button id="pauseBtn" class="ui" aria-label="一時停止"><i></i><i></i></button>
     </div>
     <div id="gumTag" style="display:none">ガム中　ダブルタップで飲み込む</div>
+    <div id="artTag" style="display:none">デッサン<i><b id="artFill"></b></i></div>
+    <div id="potTag" style="display:none">なべ<i><b id="potFill"></b></i></div>
   </div>
 </div>
 <!-- 眠気ゲージ：画面の右端に縦長。下からたまっていき、70の線をこえると危ない -->
@@ -421,6 +502,8 @@
   <div id="bChoices"></div>
 </div>
 
+<!-- 返ってきた絵・できた写真（おまけの教科・行事） -->
+<div id="sheet"></div>
 <div id="award"></div>
 <button id="cupBtn" class="ui" aria-label="コーヒーを飲む">☕<b>0</b></button>
 <div id="fly"><i></i></div>
@@ -438,6 +521,9 @@
   <button id="startBtn">授業を受ける</button>
   <div class="titleRecord" id="titleRecord"></div>
   <div class="links"><a class="moreGames" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
+  <!-- 月額メンバーのおまけ：机まわりの着せかえ・時間割（drawPerks が書く）と、合言葉の小さな入口（共通ファイルが出す） -->
+  <div id="perks"></div>
+  <div data-gh-member></div>
   <div id="devPanel" class="hidden"></div>
 </div>
 <div class="overlay ui hidden" id="pauseScreen">
@@ -480,7 +566,7 @@
   </div>
 </div>
 
-<script src="scenes.js?v=7"></script>
+<script src="scenes.js?v=8"></script>
 <script>
 // ===== タイトル（仮）。ここを書き換えるだけで、タブの名前と最初の画面とシェア文が変わる =====
 const TITLE = 'うとうと学園';
@@ -585,6 +671,15 @@ const P = {
   walkHold: 1.0,          // 歩き回る先生が、机の横で見下ろす時間（秒）
   walkTurnRate: 0.35,     // 帰り道で振り返る確率
   walkTurnWarn: 1.1,      // 振り返る前に足音が止まってから、振り返るまで（秒）    // 先生が黒板を向いてから何秒たったら、肖像画の見張りを始めてよいか
+  // 月額メンバーのおまけ
+  memberEventRate: 0.5,   // 限定の学校行事をまだ見ていないとき、ピンチ・チャンスがそれになる割合（ひと通り見たあとは、その4割）
+  drillWarn: 1.0,         // 避難訓練：足音が止まってから、のぞき込むまで（先生の時間）
+  snapSec: 0.75, snapMin: 0.55,   // アルバムの写真：「チーズ！」からシャッターまで（先生の時間）と、実際の時間でのいちばん短いとき（秒）
+  artSec: 40, artWake: 15,        // 美術：描き上げるのに要る、目を開けている時間（秒）と、描き上げたときに下がる眠気
+  artWalkRate: 0.5,       // 美術：先生が、振り向くかわりに見て回る確率
+  potMin: 7.5, potMax: 11, potHot: 0.72,          // 家庭科：なべが煮えるまで（秒）と、カタカタ鳴り始める所
+  potWarn: 2.4, potWarnMin: 1.3,  // カタカタ鳴り始めてから、ふきこぼれるまで（秒）と、実際の時間でのいちばん短いとき
+  potHand: 0.12, potBest: 0.55, potWake: 8,       // 目を開けてから火を弱めるまで（秒）、「いいにおい」になる所（予兆の何割を過ぎてからか）と、下がる眠気
 };
 
 // ===== 確認用（ふつうに遊ぶ人には見えない）=====
@@ -647,19 +742,19 @@ const depth = ROOM.back - ROOM.front, midZ = (ROOM.back + ROOM.front) / 2;
 const DOOR_Z = ROOM.front + 160;
 let doorEl = null;
 // 部屋の家具は roomG にまとめて入れておき、部屋が変わるときに丸ごと作り直す（重さは変わらない）
-// room: classroom=ふつうの教室 / science=理科室 / music=音楽室
+// room: classroom=ふつうの教室 / science=理科室 / music=音楽室 / art=美術室 / cook=調理室（おまけ）
 let roomG = null;
-function roomOf(sub) { return sub === '理科' ? 'science' : sub === '音楽' ? 'music' : 'classroom'; }
-const ROOM_NAMES = { classroom: '教室', science: '理科室', music: '音楽室' };
+function roomOf(sub) { return { '理科': 'science', '音楽': 'music', '美術': 'art', '家庭科': 'cook' }[sub] || 'classroom'; }
+const ROOM_NAMES = { classroom: '教室', science: '理科室', music: '音楽室', art: '美術室', cook: '調理室' };
 function buildRoom(kind) {
   if (roomG) roomG.remove();
   roomG = group(cam, 0, 0, 0);
   roomG.dataset.fixed = '1';
   const R = roomG;
-  BLOCKS = [];
+  BLOCKS = []; deskBase = [];
   const music = kind === 'music' ? ' music' : '';
   // 床：教室は木、理科室はタイル、音楽室はえんじ色のカーペット
-  face(R, { cls: 'floor' + (kind === 'science' ? ' tile' : kind === 'music' ? ' carpet' : ''), w: ROOM.w, h: depth, x: 0, y: 0, z: midZ, rx: 90 });
+  face(R, { cls: 'floor' + (isLab(kind) ? ' tile' : kind === 'music' ? ' carpet' : kind === 'art' ? ' paint' : ''), w: ROOM.w, h: depth, x: 0, y: 0, z: midZ, rx: 90 });
   face(R, { cls: 'ceil' + music, w: ROOM.w, h: depth, x: 0, y: -ROOM.h, z: midZ, rx: 90 });
   // 壁：音楽室は穴のあいた白い吸音ボード＋木の腰板
   face(R, { cls: 'wall' + music, w: ROOM.w, h: ROOM.h, x: 0, y: -ROOM.h / 2, z: ROOM.front });
@@ -670,8 +765,8 @@ function buildRoom(kind) {
   face(R, { w: depth, h: 14, x: ROOM.w / 2 - 1, y: -7, z: midZ, ry: -90, bg: '#7a5432' });
 
   // 音楽室は黒板の上に肖像画を並べるので、黒板を少し低く小さくする
-  const board = kind === 'music'
-    ? face(R, { cls: 'board staff', w: 600, h: 155, x: -20, y: -170, z: ROOM.front + 2 })
+  const board = kind === 'music' || kind === 'art'
+    ? face(R, { cls: 'board' + (kind === 'music' ? ' staff' : ''), w: 600, h: 155, x: -20, y: -170, z: ROOM.front + 2 })
     : face(R, { cls: 'board', w: 600, h: 165, x: -20, y: -175, z: ROOM.front + 2 });
   board.innerHTML = '<div class="chalk" id="chalk"></div><div class="date" id="boardDate"></div>';
   box(R, -20, -90, ROOM.front + 8, 600, 5, 14, '#8a5a33');
@@ -681,6 +776,8 @@ function buildRoom(kind) {
     // 周期表のポスター
     const cells = Array.from({ length: 40 }, (_, i) => `<i style="background:${['#f2c14e', '#7fc8a9', '#8fb8e8', '#f29e8e'][i % 4]}"></i>`).join('');
     face(R, { cls: 'ptable', w: 130, h: 90, x: 370, y: -170, z: ROOM.front + 2, html: `<b>周期表</b><div>${cells}</div>` });
+  } else if (kind === 'art' || kind === 'cook') {
+    face(R, { cls: 'wheel', w: 96, h: 96, x: 370, y: -170, z: ROOM.front + 2, html: posterHTML(kind) });
   } else {
     const notice = face(R, { cls: 'notice', w: 120, h: 90, x: 370, y: -170, z: ROOM.front + 2 });
     notice.innerHTML = '<div class="paper" style="left:8px;top:8px;width:44px;height:56px"></div><div class="paper" style="left:58px;top:12px;width:44px;height:30px;transform:rotate(3deg)"></div><div class="paper" style="left:60px;top:48px;width:40px;height:28px;transform:rotate(-2deg)"></div>';
@@ -699,15 +796,18 @@ function buildRoom(kind) {
     face(R, { cls: 'lamp', w: 26, h: 180, x: c * 180, y: -ROOM.h + 2, z: ROOM.front + 220 + r * 320, rx: 90 });
   }
   box(R, 0, -10, ROOM.front + 70, 420, 20, 130, '#8c6440');
-  box(R, 170, -20 - 48, ROOM.front + 150, 120, 96, 60, kind === 'science' ? '#2b2b2e' : '#9b6e45');
+  box(R, 170, -20 - 48, ROOM.front + 150, kind === 'art' ? 76 : 120, kind === 'art' ? 82 : 96, kind === 'art' ? 48 : 60, kind === 'science' ? '#2b2b2e' : kind === 'cook' ? '#dfe3e1' : '#9b6e45');
   addBlock(0, ROOM.front + 70, 420, 130);           // 教壇
   addBlock(170, ROOM.front + 150, 120, 60);          // 教卓
   addBlock(ROOM.w / 2 - 10, DOOR_Z, 60, 140);        // 扉の前（開くので少し広めに）
 
   if (kind === 'science') buildScience(R);
+  else if (kind === 'art') buildArt(R);
+  else if (kind === 'cook') buildCook(R);
   else buildDesks(R, kind === 'music' ? '#e2bf8c' : '#c79a64');
   if (kind === 'music') buildMusic(R);
   S.room = kind;
+  dressDesk();   // 机まわりの着せかえ（おまけ）
 }
 // 人体模型が突き抜けないよう、床に置いてある物の場所（上から見た四角）を覚えておく
 let BLOCKS = [];
@@ -746,12 +846,15 @@ function buildDesks(R, wood) {
   myDesk(R, wood);
   addBlock(0, -70 - (S.seatZ || 0), 66, 46);
 }
-// 自分の机（ノートと筆箱）
+// 自分の机（ノートと筆箱）。deskBase＝着せかえのときに隠す物
+let deskBase = [];
 function myDesk(R, color) {
   const dz = -(S.seatZ || 0);
   box(R, 0, -74, -70 + dz, 66, 5, 46, color);
+  const n = R.children.length;
   face(R, { w: 40, h: 28, x: -6, y: -77, z: -72 + dz, rx: 90, rz: -6, bg: 'linear-gradient(90deg,#fff 0 48%,#ddd 48% 52%,#fff 52%)' });
   box(R, 22, -79, -60 + dz, 26, 5, 8, '#4a7bd0');
+  deskBase = [...R.children].slice(n);
 }
 
 // ===== 理科室：黒い実験台・蛇口・ビーカー =====
@@ -771,7 +874,7 @@ function buildScience(R) {
   }
   // 自分の実験台（手前。視界をふさがないよう小さめ）
   box(R, 0, -80, -78, 130, 6, 56, '#26262a', { top: 'linear-gradient(#34343a,#2a2a30)' });
-  face(R, { w: 40, h: 28, x: -6, y: -83.5, z: -80, rx: 90, rz: -6, bg: 'linear-gradient(90deg,#fff 0 48%,#ddd 48% 52%,#fff 52%)' });
+  deskBase = [face(R, { w: 40, h: 28, x: -6, y: -83.5, z: -80, rx: 90, rz: -6, bg: 'linear-gradient(90deg,#fff 0 48%,#ddd 48% 52%,#fff 52%)' })];
   addBlock(0, -78, 130, 56);
   // 右前の棚
   box(R, ROOM.w / 2 - 30, -110, ROOM.front + 330, 40, 220, 120, '#9b6e45', { side: 'repeating-linear-gradient(#9b6e45 0 50px,#6b4a2b 50px 56px)' });
@@ -904,7 +1007,9 @@ function buildAdult(v, x, y, z, ry) {
 // 部屋ごとの生徒の席（z は机の位置。生徒はその少し後ろに座る）。front=前で寝ている人の席
 function seatsFor(room) {
   const s = [];
-  if (room === 'science') {
+  if (room === 'art') {
+    for (const z of ART_Z) for (const x of ART_X) s.push({ x, z: z + 16 });
+  } else if (isLab(room)) {
     for (const z of LAB_Z) for (const x of LAB_X) for (const dx of LAB_SEAT_DX) {
       s.push({ x: x + dx, z: z + 32, front: x === 0 && z === LAB_Z[0] });   // 真ん前の台は空ける
     }
@@ -959,6 +1064,7 @@ const MODEL_PATHS = {
   music: [[-300, -790], [-240, -620], [-240, -450], [-240, -290], [-80, -170], [-160, -290]],
   science: [[300, -812], [140, -590], [140, -450], [140, -280], [80, -170], [230, -228]],
 };
+MODEL_PATHS.cook = MODEL_PATHS.science; MODEL_PATHS.art = [[300, -790], [240, -620], [240, -450], [240, -290], [80, -170], [160, -214]];
 const MODEL_LAB = [140, -470];   // 理科室でのふだんの場所（実験台のあいだの通路）
 let modelG = null;
 function buildModel(k) {
@@ -1134,7 +1240,7 @@ function subjectOf(p) {
   // 1日（24限）ごとに、6教科を並べかえた時間割をくり返す
   const d = dayOf(p);
   if (DEV.subject) return DEV.subject;   // 開発者メニューで教科を決めたとき
-  if (!S.timetable[d]) S.timetable[d] = shuffle(SUBJECT_NAMES.slice());
+  if (!S.timetable[d]) S.timetable[d] = S.plus ? plusTable() : shuffle(SUBJECT_NAMES.slice());
   return S.timetable[d][(posInDay(p) - 1) % 6];
 }
 function diff() { return S.period - 1; }  // 難しさ（0から）
@@ -1172,7 +1278,7 @@ try { everGot = new Set(JSON.parse(store('inemuri-badges') || '[]')); } catch (e
 function award(i) {
   if (!S.got || S.got.has(i)) return;
   S.got.add(i);
-  if (!DEV.on) { everGot.add(i); store('inemuri-badges', JSON.stringify([...everGot])); }
+  if (!DEV.on) { everGot.add(i); store(recKey('inemuri-badges'), JSON.stringify([...everGot])); }
   S.awardQ.push(i);
   if (!S.awardBusy) nextAward();
 }
@@ -1198,7 +1304,7 @@ try { everEv = new Set(JSON.parse(store('inemuri-events') || '[]')); } catch (e)
 function seeEvent(id) {
   if (!S.evSeen) return;
   S.evSeen.add(id);
-  if (!DEV.on && !everEv.has(id)) { everEv.add(id); store('inemuri-events', JSON.stringify([...everEv])); }
+  if (!DEV.on && !everEv.has(id)) { everEv.add(id); store(recKey('inemuri-events'), JSON.stringify([...everEv])); }
 }
 // ===== 初めてのヒント：その仕組みが初めて起きた瞬間だけ、付せんのような一言を出す =====
 // 一度見たものは、この端末に覚えておいて2回目から出さない（覚えられないときは、このゲームの間だけ）
@@ -1308,6 +1414,7 @@ function setupPeriod() {
   teacher.g.style.display = '';
   renderTimetable();   // 左上の時間割表を、今の時限に合わせて書きかえる
   if (boss) later(2.6, () => tip('boss')); else if (S.ttype !== 'normal') later(2.6, () => tip('ttype'));
+  setupPlus(sub);   // おまけの教科（美術・家庭科）
   S.tState = 'board'; S.tTimer = rand(P.boardMin, P.boardMax);
   turnTeacher(false, true);
   teacher.setMood('normal');
@@ -1346,7 +1453,7 @@ function renderTimetable(inBreak = false) {
     else if (boss) note = '学年主任';
     else if (q > p && room) note = room;
     const cls = ['tt-row', q < S.period ? 'done' : '', now || next ? 'now' : '', boss ? 'boss' : ''].join(' ');
-    html += `<div class="${cls}"><span class="n">${q}</span><span class="s">${esc(sub)}</span><span class="t">${esc(note)}</span>`
+    html += `<div class="${cls}"><span class="n">${q}</span><span class="s">${esc(sub && SUBJECTS[sub].short || sub)}</span><span class="t">${esc(note)}</span>`
       + (now ? '<div class="bar"><div id="pTimeFill"></div><div id="pCalls"></div></div>' : '') + '</div>';
   }
   el('ttRows').innerHTML = html;
@@ -1586,7 +1693,7 @@ const LABS = {
 function qLab() {
   // 前回と同じ実験は続けて出さない
   // BTB（中学で習う）は、小学生レベル（level 1）の時間には出さない
-  const kinds = Object.keys(LABS).filter((k) => k !== S.lastLabKind && !(k === 'btb' && S.level === 1));
+  const kinds = Object.keys(LABS).filter((k) => !LABS[k].home && k !== S.lastLabKind && !(k === 'btb' && S.level === 1));
   const lab = pick(kinds);
   S.lastLabKind = lab;
   return { kind: 'lab', lab, sub: '理科', prompt: '' };
@@ -1620,6 +1727,9 @@ function makeQuestion(noBeaker) {
   if (S.period <= P.easyPeriods && !S.test) return easyQuestion();
   if (S.facts.length && listenOK() && Math.random() < 0.3) { S.listenUsed++; return qListen(); }
   const kind = SUBJECTS[sub].quiz;
+  if (kind === 'art' && S.level < 3 && Math.random() < 0.45) return qPaint();
+  if (kind === 'home' && !noBeaker && !S.lastBeaker && Math.random() < 0.4) { S.lastBeaker = true; return qCook(); }
+  if (kind === 'home') S.lastBeaker = false;
   if (kind === 'math') return qMath();
   if (sub === '社会' && Math.random() < P.photoRate) { const q = qPhoto(); if (q) return q; }
   if (kind === 'english') return qEnglish();
@@ -1682,6 +1792,7 @@ function startQuiz() {
     if (Q.melody) { ex.innerHTML = '<div class="note">♪</div>'; playMelody(Q.melody, sl); }
     // 写真問題：眠いほど写真もぼやける（qtext でぼかす）
     if (Q.photo) ex.innerHTML = `<div class="photo qtext"><img src="img/people/${Q.photo}.jpg" alt=""></div>`;
+    if (Q.html) ex.innerHTML = Q.html;   // 絵の具の混色
   } else {
     // 理科の実験：ちょうどいい瞬間に止める。眠いと押してから止まるまでが遅れる
     Q.limit = 99;
@@ -1852,9 +1963,10 @@ const NEW_EVENTS = [
   { type: 'video' }, { type: 'broadcast' }, { type: 'sneeze' },
 ];
 // チャンス（寝られる・眠気が下がる・問題が楽になる）のイベント。先生に電話も、先生がいなくなるのでチャンス
-const CHANCE_TYPES = new Set(['boardhint', 'mood', 'proxy', 'breeze', 'thunder', 'funny', 'video', 'broadcast', 'sneeze', 'phone']);
+const CHANCE_TYPES = new Set(['boardhint', 'mood', 'proxy', 'breeze', 'thunder', 'funny', 'video', 'broadcast', 'sneeze', 'phone', 'dog', 'drill', 'photo']);
 // danger＝眠気が白い線（dangerAt）をこえているとき：少しだけチャンスが出やすい
 function pickEvent(ph, danger) {
+  const mem = pickMemberEvent(ph); if (mem) return mem;   // 限定の学校行事（おまけ）
   // この授業でまだ出ていないものから選ぶ。選んだ種類で出し切っていたら、ほかの種類のまだ出ていないものから
   const okNew = NEW_EVENTS.filter((e) => !e.ok || e.ok(ph)).map((e) => e.type);
   const old = [...new Set(ph.events)];
@@ -1943,7 +2055,7 @@ const CHATTER_FX = {
   // 横から消しゴムが転がってきて、自分の机の上で止まる。コロコロ
   eraser() {
     // 天板の高さ（教室の机 -76.5／理科室の台 -83）。消しゴムは 16×7。回ったときに一番下の角が天板にのるよう、中心の高さを毎回決める
-    const dz = -(S.seatZ || 0), desk = S.room === 'science' ? -83 : -76.5;
+    const dz = -(S.seatZ || 0), desk = isLab(S.room) ? -83 : -76.5;
     const lift = (deg) => { const r = deg * Math.PI / 180; return Math.abs(8 * Math.sin(r)) + Math.abs(3.5 * Math.cos(r)); };
     const g = group(cam, 30, desk - 3.5, -52 + dz);   // 机の右の端（自分の手前側）から、ノートの横まで転がる
     box(g, 0, 0, 0, 16, 7, 9, '#f4f4f4', { top: 'linear-gradient(90deg,#fff 0 60%,#3b6fd0 60%)', front: 'linear-gradient(90deg,#eee 0 60%,#2f5fb8 60%)' });
@@ -1957,8 +2069,8 @@ const CHATTER_FX = {
   // 前の席の子が、こっそり早弁。机に弁当箱が出て、頭が上下に動く。もぐもぐ
   bento() {
     const st = studentNear((x, z) => x === 0 && z < -60 - (S.seatZ || 0)) || studentNear((x, z) => Math.abs(x) <= 160 && z < -60 - (S.seatZ || 0));
-    if (!st) return CHATTER_FX.fly();
-    const sx = +st.dataset.sx, sz = +st.dataset.sz, sci = S.room === 'science';
+    if (!st || S.room === 'art') return CHATTER_FX.fly();   // 美術室には机がない
+    const sx = +st.dataset.sx, sz = +st.dataset.sz, sci = isLab(S.room);
     const b = group(cam, sx, sci ? -87 : -80.5, sci ? sz - 32 : sz);
     box(b, 0, 0, 0, 30, 8, 20, '#c0392b', { top: 'radial-gradient(circle at 30% 50%,#fff 0 5px,transparent 6px),linear-gradient(90deg,#f4e9c8 0 50%,#e9a23b 50%)' });
     const head = st._head, base = head.dataset.base;
@@ -2023,6 +2135,7 @@ function flashWhite() {
 }
 // peek=教頭先生がドアからのぞく / phone=先生のスマホが鳴って出ていく / test=抜き打ち小テスト / flash=停電して懐中電灯で照らされる
 function startEvent(type) {
+  if (MEMBER_EVENTS[type]) return startMemberEvent(type);
   // イベントと指名が重ならないよう、近い指名は後ろにずらす
   S.calls = S.calls.map((c, i) => (c < S.lessonT + 14 ? S.lessonT + 14 + i * P.callGap : c)).filter((c) => c < lessonLen() - 2);
   S.event = { type, t: 0, stage: 0 };
@@ -2100,9 +2213,16 @@ function startEvent(type) {
     tip('flash');
   }
 }
+function startMemberEvent(type) {
+  if (lvl() < 1) return;
+  S.calls = S.calls.map((c, i) => (c < S.lessonT + 14 ? S.lessonT + 14 + i * P.callGap : c)).filter((c) => c < lessonLen() - 2);
+  S.event = { type, t: 0 };
+  MEV[type].start(S.event);
+}
 function stepEvent(dt) {
   const E = S.event; if (!E) return;
   E.t += dt;
+  if (MEV[E.type]) return MEV[E.type].step(E, dt);   // 限定の学校行事（おまけ）
   if (E.type === 'peek' || E.type === 'principal') {
     // 教頭先生（または校長先生）がドアのすき間からのぞく。校長先生は少し長く見ていく
     const A = E.adult || vice, who = E.adult ? '校長先生' : '教頭先生', look = E.adult ? 3.2 : 2.6;
@@ -2266,12 +2386,13 @@ function stepTeacher(dt) {
   if (S.tState === 'board') {
     teacher.writing = true;
     chalkTimer -= dt;
+    if (S.art) { teacher.writing = false; if (chalkTimer <= 0) { noise(0.07, 4200, 0.07); chalkTimer = rand(0.1, 0.24); } }   // 美術：みんなのえんぴつの音だけ。先生が動きだすと、ぴたっと止まる
     if (chalkTimer <= 0) { chalkTap(); chalkTimer = rand(0.12, 0.35); }
     // 肖像画が見張っている間は、先生は振り向かない（見られる時間が続きすぎないように）
     if (S.port && S.port.state !== 'dim') S.tTimer = Math.max(S.tTimer, 0.6);
     else if (gapOK && (S.tTimer <= 0 || callDue || bossPatrolDue())) {
       S.tState = 'warn'; S.tTimer = warn; S.warn2 = false;
-      tip('warn');
+      if (!S.art) tip('warn');
       S.forceWalk = !callDue && bossPatrolTime();
       if (S.forceWalk) S.boss.patrols.shift();
       S.feint = !callDue && !S.forceWalk && Math.random() < feint;
@@ -2289,9 +2410,9 @@ function stepTeacher(dt) {
     if (S.tTimer <= 0) {
       if (S.feint) { S.tState = 'board'; S.tTimer = rand(boardMin, boardMax); turnTeacher(false, true); tip('feint'); }
       else if (S.forceWalk) { S.forceWalk = false; startWalk({ turnRate: 0.5, hold: 1.2 }); say('……見回りだ', speakerName()); }
-      else if (!S.calling && T.walkRate && Math.random() < T.walkRate) {
+      else if (!S.calling && (S.art || T.walkRate) && Math.random() < (S.art ? P.artWalkRate : T.walkRate)) {
         // 歩き回る先生：教室をぐるっと一周する（理科室と、一番前の席のときは、机の横まで来る）
-        if (S.room !== 'science' && !S.seatZ && S.sleep <= 95 - P.roundMinGain) startRound(); else startWalk();
+        if (!isLab(S.room) && !S.seatZ && S.sleep <= 95 - P.roundMinGain) startRound(); else startWalk();
         say('……どれどれ', speakerName());
       }
       else { S.turns++; S.tState = 'face'; S.tTimer = faceTime((rand(P.faceMin, P.faceMax) + d * 0.03) * (T.faceMul || 1)); S.callDelay = 0.5; teacher.setMood('normal'); turnTeacher(true); checkSafe(); }
@@ -2464,6 +2585,7 @@ function standStudents(up) {
 // 帰り道では、ときどき足音が止まって「……ん？」と振り返る（足音が止まるのが合図）
 // 部屋ごとの通り道：ax＝通路（人体模型と反対側）、sx/sz＝机の横で止まる所（自分の机・前の机にぶつからない所）
 const WALK_STOP = { classroom: { ax: -80, sx: -66, sz: -172 }, music: { ax: 80, sx: 66, sz: -172 }, science: { ax: -140, sx: -72, sz: -160 } };
+WALK_STOP.art = WALK_STOP.classroom; WALK_STOP.cook = WALK_STOP.science;
 // ===== コーヒー（持ち物）=====
 // 右下のボタン（C キー）で飲む。飲むのに1秒かかり、その間に先生がこっちを見ていたら「授業中に飲むな」で×1
 function drinkCoffee() {
@@ -2643,12 +2765,15 @@ function tick(dt) {
   if (S.bubbleTimer > 0) { S.bubbleTimer -= dt; if (S.bubbleTimer <= 0) el('bubble').classList.remove('on'); }
   if (S.floatTimer > 0) { S.floatTimer -= dt; if (S.floatTimer <= 0) el('float').classList.remove('on'); }
   if (S.cueTimer > 0) { S.cueTimer -= dt; if (S.cueTimer <= 0) el('cue').classList.remove('on'); }
+  if (S.sheetTimer > 0) { S.sheetTimer -= dt; if (S.sheetTimer <= 0) el('sheet').classList.remove('on'); }
   if (S.tipTimer > 0) { S.tipTimer -= dt; if (S.tipTimer <= 0) el('tip').classList.remove('on'); }
   if (teacher) animateTeacherArm();
 }
 function step(dt) {
   S.lessonT += dt; S.lessonTotal += dt;
   stepDrink(dt);
+  stepPlus(dt);   // デッサン・なべ（おまけの教科）
+  if (mode !== 'play') return;
   if (S.warmT > 0) S.warmT -= dt;
   if (S.lullT > 0) S.lullT -= dt;
   if (S.dropT > 0) S.dropT -= dt;
@@ -2710,7 +2835,7 @@ function step(dt) {
     S.closedTime += dt;
     if (S.closedTime > P.caughtSec) {
       if (S.ttype === 'chalk' && !S.chalkUsed) throwChalk();
-      else return gameOver('caught');
+      else return gameOver('caught', S.event && { dog: '犬を目で追っていた先生に、寝顔を見られた', drill: '避難訓練で、机の下で熟睡していた' }[S.event.type]);
     }
   } else S.closedTime = 0;
   if (S.sleep >= P.dangerAt) tip('danger');
@@ -2854,6 +2979,8 @@ const BREAK_ACTIONS = [
 ];
 function endPeriod() {
   clearFx();
+  endArt(); S.pot = null;                               // 美術：絵が返ってくる（描き上げていなければ×1）
+  if (S.misses >= P.maxMiss) return gameOver('miss');
   const lunch = posInDay(S.period) === 4 || S.devLunch;
   S.devLunch = false;
   if (S.suspect) award(1);                              // 保健室で休んだ次の授業を乗り切った
@@ -2992,6 +3119,7 @@ function render() {
   const camY = -122 + lid * 10 - S.camLift * 70;
   cam.style.transform = `translateZ(${persp}px) rotateZ(${roll.toFixed(2)}deg) rotateX(${pitch.toFixed(2)}deg) translate3d(0px,${(-camY).toFixed(1)}px,${S.seatZ || 0}px)`;
   drawEyeGlow();
+  renderPlus();
   el('gaugeFill').style.height = S.sleep + '%';
   el('gaugeNum').textContent = Math.round(S.sleep);
   el('zzzTime').textContent = fmtTime(S.awakeTime || 0);
@@ -3082,6 +3210,7 @@ function gameOver(kind, causeText, who) {
   if (mode === 'over') return;
   if (DEV.god) return devSurvive(kind, causeText);   // 開発者メニューの「無敵」
   mode = 'over'; S.holding = false;
+  clearMember();
   stopMusic();
   el('hint').style.opacity = 0;
   el('quiz').classList.add('hidden');
@@ -3119,8 +3248,8 @@ function gameOver(kind, causeText, who) {
   }
   const reached = S.period;
   const sec = Math.floor(S.lessonT);
-  const prev = Number(store('inemuri-best') || 0);
-  if (reached > prev && !DEV.on) store('inemuri-best', String(reached));   // 開発者メニューで遊んだ分は記録しない
+  const prev = Number(store(recKey('inemuri-best')) || 0);
+  if (reached > prev && !DEV.on) store(recKey('inemuri-best'), String(reached));   // 開発者メニューで遊んだ分は記録しない
   const ph = phaseOf(reached);
   el('endScore').innerHTML = `${reached}時間目<small>（${esc(S.subject)}）${sec}秒でアウト</small>`;
   el('endSub').textContent = (dayOf(reached) > 1 ? `${dayOf(reached)}日目・` : '') + ph.name;
@@ -3134,13 +3263,14 @@ function gameOver(kind, causeText, who) {
     lastSleepy: S.lastSleepy, lessonTotal: S.lessonTotal, subj: S.subj, got: new Set(S.got), ever: new Set(everGot),
     evNow: S.evSeen.size, evEver: DEV.on ? S.evSeen.size : everEv.size, evTotal: ALL_EVENT_IDS().length };
   // 通知表の画像は1回だけ作って、結果画面・シェア・保存で使い回す
-  S.cardBlob = null; el('endCard').removeAttribute('src'); el('shareNote').textContent = '';
-  resultBlob().then((b) => { S.cardBlob = b; el('endCard').src = URL.createObjectURL(b); });
+  el('endCard').removeAttribute('src'); el('shareNote').textContent = '';
+  makeCard();
   later(kind === 'sleep' ? 2.6 : 1.9, () => el('endScreen').classList.remove('hidden'));
 }
+function makeCard() { S.cardBlob = null; resultBlob().then((b) => { S.cardBlob = b; el('endCard').src = URL.createObjectURL(b); }); }
 // あなたの居眠りタイプ（SLEEP_TYPES の番号）。上から順に当てはまるか調べる
 function sleepType(r) {
-  const grades = SUBJECT_NAMES.map((k) => subjectGrade(r.subj[k])).filter((v) => v !== '－');
+  const grades = runSubjects().map((k) => subjectGrade(r.subj[k])).filter((v) => v !== '－');
   const mins = Math.max(1, r.lessonTotal / 60);
   const checks = [
     r.reached <= 2,                                              // 秒寝タイプ
@@ -3163,7 +3293,7 @@ function sleepType(r) {
 function reportData(r) {
   return {
     name: r.name, plays: r.plays,
-    subjects: SUBJECT_NAMES.map((k) => [k, subjectGrade(r.subj[k])]),
+    subjects: runSubjects().map((k) => [k, subjectGrade(r.subj[k])]),
     comment: `${r.cause}。${teacherRemark(r)}`,
     stamp: stampText(r.catcher),
     behavior: CHALLENGES.map(([item, note], i) => [item, note, r.got.has(i), r.ever.has(i)]),
@@ -3340,19 +3470,24 @@ function drawResultCanvas() {
     const L = 70, R = W / 2 - 34;
     txt('通　知　表', L, 80, 44, { w: 900 });
     txt(`第${d.plays}学期`, R, 78, 24, { a: 'right', w: 900 });
+    if (lvl() >= 1) {   // 月額メンバーの印（題と学期の間の、あいている所）
+      g.font = `900 18px ${GOT}`; const t = '★ サポーター', w = g.measureText(t).width + 28;
+      g.fillStyle = '#e0a020'; g.beginPath(); g.roundRect(374 - w / 2, 50, w, 32, 16); g.fill();
+      txt(t, 374, 73, 18, { a: 'center', f: GOT, w: 900, c: '#fff' });
+    }
     txt(`私立 ${TITLE}`, L, 118, 18);   // 学校名＝タイトル（タイトルを変えると自動で変わる）
     txt('氏名', R - 150, 118, 18);
     txt(d.name, R, 120, 30, { a: 'right', w: 900 });
     line(L, 132, R, 132, 3);
 
-    // 学習のようす（教科×評価。2段×3列）
+    // 学習のようす（教科×評価。2段×3列。美術・家庭科入りの時間割は2段×4列）
     heading('学習のようす', L, 166);
-    const gx = L, gy = 178, cw = (R - L) / 3, ch = 46;
+    const gx = L, gy = 178, nc = d.subjects.length / 2, cw = (R - L) / nc, ch = 46;
     d.subjects.forEach(([sub, val], i) => {
-      const x = gx + (i % 3) * cw, y = gy + Math.floor(i / 3) * ch;
+      const x = gx + (i % nc) * cw, y = gy + Math.floor(i / nc) * ch;
       box(x, y, cw, ch, 1.5);
       line(x + cw * 0.58, y, x + cw * 0.58, y + ch, 1);
-      txt(sub, x + 14, y + ch / 2 + 8, 22, { w: 900 });
+      txt(sub, x + (nc > 3 ? 8 : 14), y + ch / 2 + 8, nc > 3 ? fit(sub, 22, cw * 0.58 - 12, MIN, 900) : 22, { w: 900 });
       const cx = x + cw * 0.79, cy = y + ch / 2;
       if (val === 5) { g.strokeStyle = RED; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 18, 0, Math.PI * 2); g.stroke(); }
       txt(String(val), cx, cy + 11, 30, { a: 'center', w: 900, c: val === 5 ? RED : INK });
@@ -3438,6 +3573,7 @@ function start() {
   if (DEV.on) readDevPanel();   // 開発者メニューの設定を、S を作る前に読む（始める時限など）
   playerName = cutName((el('nameInput').value || '').trim()) || '山田';   // 念のため、始めるときにも6文字で切る
   store('inemuri-name', playerName);
+  clearMember(); loadRecords();   // おまけ：前の回の片づけと、これから遊ぶ時間割の記録
   Object.assign(S, { sleep: P.sleepStart, lid: 0, holding: false, period: DEV.start, closedTime: 0, driftBlink: 0, misses: 0,
     bubbleTimer: 0, floatTimer: 0, cueTimer: 0, timers: [], timetable: {}, phase: null, lastCause: '', groggy: 0, late: false,
     revealCalls: false, test: null, event: null, used: new Set(), talk: null, cups: P.cupStart, cafT: 0, drinking: null, prep: false, suspect: false, lastBeaker: false,
@@ -3446,9 +3582,11 @@ function start() {
     safeAll: 0, turns: 0, called: 0, tests: 0, testPerfect: false, nurse: 0, coffee: 0, soldStreak: 0, lastSleepy: false, lessonTotal: 0,
     subj: {}, seenT: new Set(), got: new Set(), awardQ: [], awardBusy: false, seatZ: 0, boss: null, entry: null, camLiftTo: 0, forceWalk: false, standOK: false,
     double: false, hardQ: false, fastQ: false, preQ: null, forgive: false, proxy: false, warmT: 0, lullT: 0, chatterAt: -1,
-    notes: false, notedQ: false, miniPlays: {}, evQ: [], evSeen: new Set(), usedEv: new Set(), listenBlock: -1, listenUsed: 0, listenQuota: 0, full: false, energy: false, energyDone: false, spooky: false, spookyAt: null, dropT: 0, gum: false, lastTap: 0, devLunch: false });
-  if (!DEV.on) { plays = Number(store('inemuri-plays') || 0) + 1; store('inemuri-plays', String(plays)); }   // 遊んだ回数＝通知表の「第○学期」
+    notes: false, notedQ: false, miniPlays: {}, evQ: [], evSeen: new Set(), usedEv: new Set(), listenBlock: -1, listenUsed: 0, listenQuota: 0, full: false, energy: false, energyDone: false, spooky: false, spookyAt: null, dropT: 0, gum: false, lastTap: 0, devLunch: false,
+    memSeen: new Set(), art: null, pot: null, lastArt: '', lastCookKind: '', sheetTimer: 0 });
+  if (!DEV.on) { plays++; store(recKey('inemuri-plays'), String(plays)); }   // 遊んだ回数＝通知表の「第○学期」
   ['bubble', 'me', 'float', 'cue'].forEach((k) => el(k).classList.remove('on'));
+  el('sheet').className = '';
   ['quiz', 'breakPanel', 'startScreen', 'endScreen', 'pauseScreen', 'shareModal'].forEach((k) => el(k).classList.add('hidden'));
   el('dark').style.opacity = 0;
   el('hint').style.opacity = 1;
@@ -3483,6 +3621,670 @@ el('copyImgBtn').addEventListener('click', async () => {
   } catch (e) { el('shareNote').textContent = 'コピーできませんでした。「画像を保存」を使ってください。'; }
 });
 
+// ============================================================
+//  月額メンバーのおまけ（段は gunhana-support.js が持つ。0=なし、1=月550円、2=月1,100円、3=月3,300円）
+//  合言葉なしの人の遊び・記録・集める物の数は、ここを通っても変わらない
+// ============================================================
+function lvl() { try { return window.ghMember ? window.ghMember.level() : 0; } catch (e) { return 0; } }
+// ----- 時間割：「美術・家庭科入り」（月1,100円から）。記録は、いつもの時間割と別のキーに残す -----
+const TABLE_KEY = 'inemuri-table', DESK_KEY = 'inemuri-desk';
+function plusOn() { return lvl() >= 2 && store(TABLE_KEY) === 'plus'; }
+function recKey(k) { return S.plus ? k + '-plus' : k; }
+function loadSet(k) { try { return new Set(JSON.parse(store(k) || '[]')); } catch (e) { return new Set(); } }
+// これから遊ぶ時間割の記録（学期の数・行動の記録・学校行事）を読み直す
+function loadRecords() {
+  const p = plusOn(), changed = p !== !!S.plus;
+  S.plus = p;
+  plays = Number(store(recKey('inemuri-plays')) || 0);
+  if (changed) { everGot = loadSet(recKey('inemuri-badges')); everEv = loadSet(recKey('inemuri-events')); }
+}
+// 美術と家庭科は、2〜3時間目と4〜5時間目に1つずつ（1時間目はやさしい授業、6時間目は学年主任の授業なので入れない）
+function plusTable() {
+  const t = shuffle(SUBJECT_NAMES.slice()).slice(0, 4), p = shuffle(PLUS_NAMES.slice());
+  t.splice(randInt(1, 2), 0, p[0]);
+  t.splice(randInt(3, 4), 0, p[1]);
+  return t;
+}
+function runSubjects() { return S.plus ? SUBJECT_NAMES.concat(PLUS_NAMES) : SUBJECT_NAMES; }   // 通知表にのせる教科
+function isLab(r) { return r === 'science' || r === 'cook'; }                                     // 台の並ぶ部屋（理科室・調理室）
+// 教科ごとの用意（授業の始め）
+function setupPlus(sub) {
+  S.art = null; S.pot = null;
+  if (sub === '美術') { startArt(); later(4.4, () => tip('art')); }
+  if (sub === '家庭科') { startPot(); later(4.4, () => tip('cook')); }
+}
+function stepPlus(dt) { if (S.art) stepArt(dt); if (S.pot) stepPot(dt); }
+
+// ===== 美術室：石こう像・イーゼル・色相環・みんなの絵 =====
+const ART_Z = [-270, -450, -630], ART_X = [-320, -160, 160, 320];
+// みんなの絵（黒板の上に並べる）
+const PICTURES = [
+  '<rect width="84" height="56" fill="#bfe0ee"/><path d="M0 44L30 14L46 30L58 20L84 44V56H0Z" fill="#5d7fa8"/><path d="M22 22L30 14L38 22L32 24L28 21Z" fill="#fff"/><path d="M0 44H84V56H0Z" fill="#79a85a"/><circle cx="68" cy="11" r="6" fill="#f08a2c"/>',
+  '<rect width="84" height="56" fill="#f2dfae"/><path d="M0 40H84V56H0Z" fill="#b5764a"/><circle cx="32" cy="33" r="13" fill="#d8402f"/><circle cx="52" cy="36" r="10" fill="#8cb03f"/><path d="M32 21q2-7 8-7" stroke="#5a3a20" stroke-width="2.5" fill="none"/><circle cx="27" cy="28" r="3" fill="#f6a08e"/>',
+  '<rect width="84" height="56" fill="#f7ead2"/><path d="M26 24l4-12 9 7h8l9-7 4 12q3 22-17 24Q23 46 26 24Z" fill="#4a4038"/><circle cx="36" cy="29" r="3" fill="#f2cf3a"/><circle cx="50" cy="29" r="3" fill="#f2cf3a"/><path d="M39 36l4 3 4-3" stroke="#f7ead2" stroke-width="2" fill="none"/>',
+  '<rect width="84" height="56" fill="#27396e"/><circle cx="62" cy="14" r="7" fill="#f5e08a"/><path d="M0 34q14-9 28 0t28 0 28 0V56H0Z" fill="#3f6fd0"/><path d="M0 43q14-8 28 0t28 0 28 0V56H0Z" fill="#7fb0e8"/><path d="M20 31h20l-4 7H25Z" fill="#c8473d"/><path d="M30 30V13l12 15Z" fill="#fbf7ea"/>',
+  '<rect width="84" height="56" fill="#dfe9d2"/><path d="M42 54V28" stroke="#4f7a3a" stroke-width="3"/><path d="M42 46q-14-2-16-12q14 0 16 12M42 42q12-2 15-12q-13 0-15 12" fill="#6fa04c"/><g fill="#e98aa8"><circle cx="42" cy="12" r="6"/><circle cx="34" cy="18" r="6"/><circle cx="50" cy="18" r="6"/><circle cx="37" cy="26" r="6"/><circle cx="47" cy="26" r="6"/></g><circle cx="42" cy="19" r="5" fill="#f2cf3a"/>',
+];
+const BUST_FACE = `<svg viewBox="0 0 32 34" width="320" height="340"><rect width="32" height="34" fill="#efebe0"/><path d="M0 0H32V5Q28 10 24 5Q20 10 16 5Q12 10 8 5Q4 10 0 5Z" fill="#d6d0c0"/><path d="M5 12q4-3 8 0M19 12q4-3 8 0" stroke="#9c9484" stroke-width="1.6" fill="none"/><ellipse cx="9" cy="16" rx="3.4" ry="2.2" fill="#fbf9f3" stroke="#a59d8c"/><ellipse cx="23" cy="16" rx="3.4" ry="2.2" fill="#fbf9f3" stroke="#a59d8c"/><path d="M16 14l-2.5 9h5" fill="none" stroke="#b0a897" stroke-width="1.5"/><path d="M11 28q5 2.5 10 0" stroke="#9c9484" stroke-width="1.6" fill="none"/></svg>`;
+function buildArt(R) {
+  // 黒板の上に、みんなの絵
+  PICTURES.forEach((p, i) => face(R, { cls: 'frame', w: 88, h: 60, x: -250 + i * 118, y: -292, z: ROOM.front + 2, html: `<svg viewBox="0 0 84 56" width="100%" height="100%" preserveAspectRatio="none">${p}</svg>` }));
+  // デッサンする物をのせた台（教卓のとなり。白い布をかけてある）。のせる物は startArt が置く
+  const x = 170, z = ROOM.front + 150;
+  box(R, x, -112, z, 84, 5, 54, '#fbfaf4');
+  face(R, { w: 84, h: 26, x, y: -97, z: z + 28, bg: 'linear-gradient(#fbfaf4,#dcd6c6)' }).style.clipPath = 'polygon(0 0,100% 0,100% 60%,83% 100%,66% 62%,50% 100%,33% 62%,16% 100%,0 60%)';
+  // イーゼルと丸いす
+  for (const ez of ART_Z) for (const ex of ART_X) {
+    for (const s of [-1, 1]) face(R, { w: 4, h: 118, x: ex + s * 17, y: -58, z: ez, rz: s * -5, bg: '#a9743f' });
+    face(R, { w: 46, h: 5, x: ex, y: -62, z: ez + 3, bg: '#8a5a33' });
+    face(R, { w: 48, h: 56, x: ex, y: -92, z: ez + 4, rx: 10, bg: 'linear-gradient(#fbfaf4,#ece7da)' });
+    box(R, ex, -42, ez + 56, 32, 6, 32, '#b98a58');
+    face(R, { w: 4, h: 40, x: ex - 11, y: -20, z: ez + 60, bg: '#8a5a33' });
+    face(R, { w: 4, h: 40, x: ex + 11, y: -20, z: ez + 60, bg: '#8a5a33' });
+    addBlock(ex, ez + 34, 50, 84);
+  }
+  // 窓ぎわの棚：絵の具のびん
+  box(R, -ROOM.w / 2 + 24, -40, -500, 40, 80, 300, '#9b6e45');
+  addBlock(-ROOM.w / 2 + 24, -500, 40, 300);
+  ['#e0483e', '#f2cf3a', '#3f6fd0', '#3f9e55', '#b04fb8', '#f08a2c'].forEach((c, i) => box(R, -ROOM.w / 2 + 30, -91, -600 + i * 38, 14, 22, 14, c));
+  myDesk(R, '#c79a64');
+  addBlock(0, -70, 66, 46);
+}
+// ===== 調理室：コンロつきの調理台・なべ・冷蔵庫 =====
+function cookPot(R, x, y, z, w, color) {
+  box(R, x, y - w * 0.28, z, w, w * 0.56, w * 0.72, color, { front: `linear-gradient(90deg,${shade(color, 0.7)},${shade(color, 1.15)} 35%,${shade(color, 0.75)})` });
+  box(R, x, y - w * 0.36, z, w * 1.36, w * 0.1, w * 0.16, '#2b2b2e');
+}
+function buildCook(R) {
+  const colors = ['#c9463c', '#e0a63a', '#5b86b8', '#6f9a5a'];
+  let n = 0;
+  for (const z of LAB_Z) for (const x of LAB_X) {
+    box(R, x, -80, z, LAB_W, 6, LAB_D, '#e4e6e4', { top: 'linear-gradient(#f0f2f0,#d3d7d6)' });
+    box(R, x, -40, z + 5, LAB_W - 20, 74, 70, '#d9b98c');
+    face(R, { w: 50, h: 32, x: x + 48, y: -83.5, z: z - 6, rx: 90, bg: '#aab2b5', cls: 'sink' });
+    box(R, x + 48, -100, z - 30, 4, 34, 4, '#c9ced2');
+    box(R, x + 48, -116, z - 24, 4, 4, 16, '#c9ced2');
+    box(R, x - 48, -85, z, 52, 4, 44, '#3a3a3e');
+    face(R, { cls: 'flame', w: 26, h: 8, x: x - 48, y: -90, z: z + 13 });
+    cookPot(R, x - 48, -91, z, 32, colors[n++ % 4]);
+    face(R, { cls: 'steam', w: 34, h: 34, x: x - 48, y: -122, z }).style.animationDelay = (-n * 0.37) + 's';
+    box(R, x + 4, -84.5, z + 14, 34, 3, 24, '#e9cf9d');     // まな板
+    box(R, x + 2, -88, z + 14, 18, 5, 7, '#ef8a3a');        // にんじん
+    for (const dx of LAB_SEAT_DX) box(R, x + dx, -42, z + 72, 34, 6, 34, '#b98a58');
+    addBlock(x, z + 22, LAB_W, LAB_D + 44 + 34);
+  }
+  // 自分の調理台（手前）
+  box(R, 0, -80, -78, 130, 6, 56, '#e4e6e4', { top: 'linear-gradient(#f0f2f0,#d3d7d6)' });
+  box(R, 0, -84.5, -84, 50, 3, 40, '#3a3a3e');
+  addBlock(0, -78, 130, 56);
+  // 冷蔵庫（右前）
+  box(R, ROOM.w / 2 - 34, -112, ROOM.front + 330, 60, 224, 100, '#e9ecec');
+  face(R, { w: 100, h: 3, x: ROOM.w / 2 - 65, y: -150, z: ROOM.front + 330, ry: -90, bg: '#a9b0b2' });
+  face(R, { w: 5, h: 50, x: ROOM.w / 2 - 66, y: -120, z: ROOM.front + 365, ry: -90, bg: '#8d9698' });
+  addBlock(ROOM.w / 2 - 34, ROOM.front + 330, 60, 100);
+}
+function posterHTML(kind) {
+  return kind === 'art' ? '<b>色相環</b><i></i>' : '<b>三色食品群</b><div class="foods"><i style="background:#e0584c"></i><i style="background:#f2cf3a"></i><i style="background:#69ad55"></i></div>';
+}
+
+// ===== 美術：デッサン =====
+// 目を開けている間だけ、えんぴつが進む。眠いと線がふるえ、寝ると、えんぴつがすべって「ミミズ線」が残る
+// ＝その授業でどう寝たかが、そのまま絵になる。授業が終わると、先生のハンコがついて返ってくる
+function hatch(x, y, w, h, n, len) {   // かげ（ななめの短い線を並べる）
+  return Array.from({ length: n }, (_, i) => {
+    const k = i / (n - 1), wide = w > h, cx = x + w * (wide ? k : 0.3 + 0.4 * (i % 2)), cy = y + h * (wide ? 0.3 + 0.4 * (i % 2) : k);
+    return [[cx - len / 2, cy + len / 2], [cx + len / 2, cy - len / 2]];
+  });
+}
+// 300×360 の画用紙の上の点。なめらかな線でつなぐ
+const DRAWINGS = {
+  // 石こう像
+  bust: [
+    [[106, 112], [103, 146], [111, 184], [130, 212], [150, 221], [171, 212], [189, 184], [197, 146], [194, 112]],
+    [[106, 112], [91, 101], [88, 80], [103, 60], [126, 47], [151, 42], [177, 47], [200, 62], [212, 84], [207, 104], [194, 112]],
+    [[106, 112], [112, 96], [122, 104], [128, 90], [139, 100], [147, 86], [157, 99], [166, 88], [175, 102], [184, 94], [194, 112]],
+    [[100, 82], [110, 70], [122, 76], [118, 88], [109, 84]], [[126, 64], [138, 56], [148, 64], [142, 76], [132, 72]], [[158, 58], [171, 58], [178, 69], [168, 77], [159, 70]], [[184, 74], [196, 76], [200, 90], [190, 95], [183, 86]],
+    [[114, 133], [126, 126], [139, 131]], [[161, 131], [174, 126], [187, 133]],
+    [[115, 144], [127, 137], [140, 144], [128, 149], [115, 144]], [[160, 144], [173, 137], [186, 144], [173, 149], [160, 144]],
+    [[147, 134], [145, 152], [139, 169], [145, 175], [155, 174], [161, 168]],
+    [[134, 191], [144, 187], [150, 189], [157, 187], [168, 191]], [[139, 193], [150, 201], [162, 193]],
+    [[122, 207], [123, 232], [112, 250]], [[180, 206], [180, 232], [190, 250]],
+    [[112, 250], [84, 263], [69, 285], [77, 307], [110, 317], [150, 321], [190, 317], [223, 307], [231, 285], [216, 263], [190, 250]],
+    [[112, 250], [134, 262], [150, 278], [167, 262], [190, 250]],
+    [[126, 321], [121, 337], [108, 349], [192, 349], [179, 337], [174, 321]],
+    ...hatch(178, 150, 14, 52, 8, 11), ...hatch(126, 216, 52, 12, 10, 12), ...hatch(184, 262, 36, 34, 9, 13), ...hatch(188, 100, 10, 30, 5, 9), ...hatch(196, 340, 60, 8, 9, 10),
+  ],
+  // 静物（びんと果物）
+  still: [
+    [[30, 262], [76, 260]], [[148, 261], [154, 261]], [[244, 260], [272, 257]],
+    [[98, 78], [97, 122], [84, 146], [78, 176], [78, 268], [86, 280], [112, 284], [138, 280], [146, 268], [146, 176], [140, 146], [127, 122], [126, 78]],
+    [[94, 78], [112, 72], [130, 78], [130, 92], [112, 97], [94, 92], [94, 78]],
+    [[79, 192], [112, 199], [145, 192]], [[79, 244], [112, 251], [145, 244]], [[92, 212], [112, 207], [132, 214]], [[92, 226], [112, 222], [132, 228]],
+    [[196, 214], [178, 206], [159, 220], [156, 250], [170, 280], [188, 290], [198, 285], [209, 290], [228, 280], [242, 250], [238, 220], [217, 206], [196, 214]],
+    [[196, 216], [199, 198], [210, 184]], [[200, 200], [218, 184], [236, 190], [220, 202], [200, 200]],
+    [[230, 276], [252, 266], [272, 280], [270, 304], [248, 314], [228, 304], [222, 288]],
+    [[40, 326], [86, 306], [150, 316], [214, 326], [270, 322]], [[60, 340], [120, 330], [180, 340]],
+    ...hatch(128, 160, 14, 100, 10, 13), ...hatch(214, 226, 22, 48, 9, 11), ...hatch(150, 296, 46, 12, 9, 11), ...hatch(250, 284, 16, 22, 6, 9), ...hatch(80, 290, 60, 10, 9, 12),
+  ],
+};
+// 点をなめらかにつないで、2ピクセルごとの点の列にする（up＝線の始まり）
+function drawPath(strokes) {
+  const out = [];
+  strokes.forEach((s) => {
+    for (let i = 0; i < s.length - 1; i++) {
+      const p0 = s[Math.max(0, i - 1)], p1 = s[i], p2 = s[i + 1], p3 = s[Math.min(s.length - 1, i + 2)];
+      const n = Math.max(1, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 2));
+      for (let j = i ? 1 : 0; j <= n; j++) {
+        const t = j / n, f = (a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t * t * t);
+        out.push({ x: f(0), y: f(1), up: !i && !j });
+      }
+    }
+  });
+  return out;
+}
+let artG = null, modelTopG = null;
+function startArt() {
+  [artG, modelTopG].forEach((g) => { if (g) g.remove(); });
+  const kind = S.lastArt === 'bust' ? 'still' : 'bust';
+  S.lastArt = kind;
+  el('chalk').textContent = kind === 'still' ? '今日の課題\n静物デッサン\nびんと果物' : SUBJECTS['美術'].board[S.level][0];
+  // 台の上の、描く物
+  const b = modelTopG = group(roomG, 170, -114, ROOM.front + 150, -10), W = '#f3f0e8';
+  if (kind === 'bust') {
+    box(b, 0, -5, 0, 34, 10, 26, W); box(b, 0, -22, 0, 58, 24, 26, W); box(b, 0, -38, 0, 18, 12, 16, W);   // 台座・胸・首
+    box(b, 0, -58, 0, 32, 34, 30, W); box(b, 0, -76, -2, 40, 12, 36, '#e6e1d4'); box(b, 0, -62, -11, 40, 30, 18, '#e6e1d4');   // 顔・髪
+    pic(b, { w: 32, h: 34, x: 0, y: -58, z: 15.6, html: BUST_FACE });
+  } else {
+    box(b, -20, -19, 0, 20, 38, 20, '#3f7a55', { front: 'linear-gradient(90deg,#2c5a3e,#5fa377 35%,#336a49)' }); box(b, -20, -46, 0, 9, 18, 9, '#4a8a62'); box(b, -20, -18, 0.6, 20.4, 14, 20, '#f4efe0');
+    box(b, 12, -10, 4, 21, 20, 20, '#d8402f', { front: 'radial-gradient(circle at 35% 30%,#f58a78,#d8402f 45%,#a82a20)' }); box(b, 12, -23, 4, 2, 7, 2, '#5a3a20');
+    box(b, 32, -7, 10, 14, 14, 14, '#f0a030', { front: 'radial-gradient(circle at 35% 30%,#ffd080,#f0a030 50%,#c97a18)' });
+  }
+  // 机の上の画用紙（手前に少し立てかける）
+  artG = group(roomG, 0, -92, -84);
+  const f = face(artG, { w: 300, h: 360, x: 0, y: 0, z: 0, rx: 52, cls: 'sheet3' });
+  f.style.transform += ' scale(.115)';
+  const cv = document.createElement('canvas'); cv.width = 300; cv.height = 360;
+  const pen = document.createElement('i'); pen.className = 'pencil';
+  f.append(cv, pen);
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fdfcf6'; g.fillRect(0, 0, 300, 360);
+  const pts = drawPath(DRAWINGS[kind]);
+  S.art = { cv, g, pen, pts, i: 0, f: 0, x: pts[0].x, y: pts[0].y, nap: 0, naps: 0, mess: 0, done: false };
+}
+function artLine(A, x, y, up) {
+  if (!up) { const g = A.g; g.strokeStyle = 'rgba(52,48,46,.82)'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(x, y); g.stroke(); }
+  A.x = x; A.y = y;
+}
+function stepArt(dt) {
+  const A = S.art; if (A.done) return;
+  if (S.lid < 0.3) {
+    if (A.nap) { A.nap = 0; A.lift = true; }               // 目が覚めたら、続きの場所へ持ち直す
+    A.f += A.pts.length / P.artSec * tempo() * dt;        // 時限が進むほど眠くなるので、えんぴつも同じだけ速くする
+    const w = Math.max(0, (S.sleep - 40) / 60);             // 眠いほど、線がふるえる
+    while (A.i < A.f && A.i < A.pts.length) {
+      const p = A.pts[A.i], k = A.i * 0.21;
+      artLine(A, p.x + (Math.sin(k * 1.7) + Math.sin(k * 3.1)) * w * 5, p.y + (Math.cos(k * 1.3) + Math.sin(k * 2.7)) * w * 5, p.up || A.lift); A.lift = false;
+      A.mess += w; A.i++;
+    }
+    if (A.i >= A.pts.length) { A.done = true; S.sleep = Math.max(0, S.sleep - P.artWake); sfxOk(); }
+  } else if (S.lid > 0.8 && A.i > 0 && A.nap < 1.6) {
+    if (!A.nap) { A.naps++; A.nx = A.x; A.ny = A.y; A.dir = Math.random() < 0.5 ? -1 : 1; }
+    A.nap += dt;
+    const k = A.nap;                                        // 寝ると、えんぴつがすべり落ちる
+    artLine(A, Math.max(8, Math.min(292, A.nx + A.dir * k * 26 + Math.sin(k * 13) * 9 * Math.min(1, k * 2))), Math.min(350, A.ny + k * 40 + Math.cos(k * 9) * 5), false);
+  }
+}
+// 授業の終わり：先生のハンコがついて返ってくる。描き上げていなければ×1
+function endArt() {
+  const A = S.art; if (!A) return;
+  const g = A.g, clean = A.done && A.mess / A.pts.length < 0.12, red = 'rgba(214,48,40,.9)';
+  g.save(); g.strokeStyle = red; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (clean) {            // 花まる
+    g.translate(243, 62); g.lineWidth = 4.5; g.beginPath();
+    for (let t = 0; t < 14; t += 0.15) { const r = 2 + t * 1.8; g.lineTo(Math.cos(t) * r, Math.sin(t) * r); }
+    g.stroke();
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 36, Math.sin(a) * 36, 12.5, a - 1.75, a + 1.75); g.stroke(); }
+  } else if (A.done) {    // ふつうの丸
+    g.translate(243, 62); g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 32, -1.9, 4.6); g.stroke();
+  } else {                // 再提出
+    g.translate(150, 200); g.rotate(-0.22); g.lineWidth = 6; g.strokeRect(-96, -36, 192, 72);
+    g.fillStyle = red; g.font = '900 52px "Hiragino Mincho ProN","Yu Mincho",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('再提出', 0, 3);
+  }
+  g.restore();
+  const img = document.createElement('img'); img.src = A.cv.toDataURL(); img.alt = '';
+  showSheet(img, 'draw', 3.4);
+  if (A.done) sfxOk(); else { sfxNg(); S.misses++; S.lastCause = '美術のデッサンを描き上げられなかった'; updateMisses(); }
+  S.art = null;
+}
+// 画面の上のほうに、紙（返ってきた絵・できた写真）を出す
+function showSheet(node, cls, sec) {
+  const s = el('sheet'); s.innerHTML = ''; s.appendChild(node);
+  s.className = cls; void s.offsetWidth; s.classList.add('on');
+  S.sheetTimer = sec;
+}
+
+// ===== 家庭科：なべの火加減 =====
+// 火にかけたなべが、だんだん煮えてくる。カタカタ鳴ったら、目を開けると火を弱める。ほうっておくと、ふきこぼれて×1
+// ほかの班の包丁の音で、先生のチョークの音が聞き取りにくい
+let potG = null;
+// ふきこぼれた泡（なべのふちから、たれてくる）
+const FOAM = '<svg viewBox="0 0 84 48" width="420" height="240"><path d="M3 7Q3 1 11 2Q17-2 24 2Q31-2 38 2Q45-2 52 2Q60-2 66 2Q81-1 81 8Q82 16 77 17Q74 19 74 27Q74 34 70 34Q66 34 66 27Q66 17 61 17Q56 18 56 36Q56 46 51 46Q46 46 46 36Q46 19 41 18Q36 18 36 25Q36 30 32 30Q28 30 28 24Q28 18 23 18Q18 19 18 33Q18 41 14 41Q10 41 10 32Q10 18 6 16Q2 14 3 7Z" fill="#fff6dc" stroke="#e6d2a0" stroke-width="1.5"/><g fill="#fff" stroke="#ead9ae"><circle cx="12" cy="8" r="4.5"/><circle cx="22" cy="6" r="3"/><circle cx="31" cy="9" r="5"/><circle cx="43" cy="6" r="3.5"/><circle cx="53" cy="9" r="5"/><circle cx="64" cy="6" r="3"/><circle cx="73" cy="9" r="4.5"/><circle cx="51" cy="38" r="2.5"/><circle cx="14" cy="33" r="2"/></g></svg>';
+function startPot() {
+  if (potG) potG.remove();
+  potG = group(roomG, 0, -86, -88); potG.style.transform += ' scale3d(.74,.74,.74)';
+  const c = '#c9463c';
+  const fl = [pic(potG, { cls: 'flame', w: 28, h: 8, x: 0, y: -4, z: 12 })];
+  box(potG, 0, -16, 0, 34, 17, 26, c, { front: `linear-gradient(90deg,${shade(c, 0.65)},${shade(c, 1.18)} 32%,${shade(c, 0.72)})`, top: '#7a2a24' });
+  box(potG, 0, -20, 0, 46, 3.5, 6, '#2b2b2e');
+  const lid = group(potG, 0, 0, 0);
+  box(lid, 0, -1, 0, 37, 4, 29, '#d8dcdc', { front: 'linear-gradient(90deg,#8f9696,#f4f7f7 35%,#8f9696)', top: 'linear-gradient(135deg,#f4f7f7,#b9c0c0)' });
+  box(lid, 0, -5.5, 0, 8, 5, 8, '#2b2b2e');
+  const steam = [-13, 3, 15].map((x, i) => { const s = face(potG, { cls: 'steam', w: 24, h: 24, x, y: -40, z: 4 }); s.style.animationDelay = (-i * 0.6) + 's'; return s; });
+  const foam = pic(potG, { w: 42, h: 24, x: 0, y: -13, z: 14.2, cls: 'foam', html: FOAM });
+  S.pot = { v: rand(0.05, 0.2), rise: 1 / rand(P.potMin, P.potMax), lid, fl, steam, foam, hot: 0, open: 0, rat: 0, knife: 0.4, chop: 0, spill: 0 };
+}
+function stepPot(dt) {
+  const K = S.pot, H = P.potHot;
+  if (K.spill > 0 && (K.spill -= dt) <= 0) K.foam.classList.remove('on');
+  // ほかの班の包丁の音（トントントン……ひと休み）
+  if ((K.knife -= dt) <= 0) { noise(0.05, 700, 0.13, 'bandpass'); K.chop = K.chop > 0 ? K.chop - 1 : randInt(3, 7); K.knife = K.chop ? rand(0.13, 0.19) : rand(0.5, 1.3); }
+  if (K.v < H) { K.v = Math.min(H, K.v + K.rise * tempo() * dt); K.open = 0; K.hot = 0; return; }
+  // カタカタ……。鳴り始めてから、ふきこぼれるまで potWarn 秒（テンポが上がっても、実際の時間で potWarnMin より短くしない）
+  const warn = Math.max(P.potWarnMin, P.potWarn / tempo());
+  K.hot += dt; K.v = Math.min(1, H + (1 - H) * K.hot / warn);
+  if ((K.rat -= dt) <= 0) { tone(1900 + Math.random() * 500, 0, 0.04, 0.05 + 0.07 * K.hot / warn, 'square'); noise(0.03, 3200, 0.16); K.rat = 0.11 - 0.05 * K.hot / warn; }
+  if (S.lid < P.caughtLid) K.open += dt; else K.open = 0;
+  if (K.open > P.potHand) {
+    // 火を弱めた。ふきこぼれる直前まで待てたら、よく煮えて、いいにおいで眠気が下がる
+    noise(0.12, 900, 0.2, 'bandpass');
+    if (K.hot / warn > P.potBest) { S.sleep = Math.max(0, S.sleep - P.potWake); sfxSafe(1); floatText(`いいにおい……眠気 −${P.potWake}`, 1.2); }
+    K.v = rand(0.05, 0.2); K.rise = 1 / rand(P.potMin, P.potMax);
+  } else if (K.hot >= warn) {
+    K.v = rand(0.1, 0.2); K.rise = 1 / rand(P.potMin, P.potMax); K.spill = 1.8; K.foam.classList.add('on');
+    noise(1.1, 3800, 0.5); noise(0.5, 500, 0.4, 'lowpass');
+    S.misses++; S.lastCause = '調理実習のなべを、ふきこぼした'; updateMisses();
+    S.holding = false; turnHeads(true); later(1.4, () => { if (mode === 'play') turnHeads(false); });
+    if (S.misses >= P.maxMiss) later(1.2, () => gameOver('miss'));
+  }
+}
+// 毎フレームの見た目（なべのふた・湯気・画用紙のえんぴつ・右上の札）
+function renderPlus() {
+  const on = ['play', 'call', 'quiz', 'pause'].includes(mode), A = S.art, K = S.pot, at = el('artTag'), pt = el('potTag');
+  at.style.display = A && on ? '' : 'none'; pt.style.display = K && on ? '' : 'none';
+  if (A) {
+    el('artFill').style.width = (A.i / A.pts.length * 100).toFixed(1) + '%'; at.classList.toggle('done', A.done);
+    A.pen.style.transform = `translate(${A.x.toFixed(1)}px,${A.y.toFixed(1)}px) rotate(${S.lid > 0.6 ? 74 : 24 + (A.done ? 0 : Math.sin(S.t * 17) * 4)}deg)`;
+  }
+  if (K) {
+    const hot = K.v >= P.potHot;
+    el('potFill').style.width = (K.v * 100).toFixed(1) + '%'; pt.classList.toggle('hot', hot);
+    K.lid.style.transform = `translate3d(0px,${hot ? (-25 - Math.abs(Math.sin(S.t * 47)) * 5).toFixed(1) : -25}px,0px) rotateZ(${hot ? (Math.sin(S.t * 39) * 5).toFixed(1) : 0}deg)`;
+    K.steam.forEach((e) => { e.style.visibility = K.v > 0.35 ? '' : 'hidden'; });
+    K.fl.forEach((e) => { e.style.transform = e.style.transform.replace(/ scaleY\([^)]*\)$/, '') + ` scaleY(${(0.5 + K.v * 0.9).toFixed(2)})`; });
+  }
+}
+// ----- 美術・家庭科の問題 -----
+function qPaint() {
+  const it = pickFresh(PAINT_MIX, 'mix:');
+  return choiceQ('美術', 'この2色をまぜると？', it[2], shuffle(PAINT_MIX.map((m) => m[2]).filter((n) => n !== it[2])), (t) => `${it[0]}と${it[1]}をまぜたら「${t}」になると答えた`,
+    { html: `<div class="paints qtext"><i style="background:${it[3]}"></i>＋<i style="background:${it[4]}"></i></div>` });
+}
+function qCook() {
+  S.lastCookKind = S.lastCookKind === 'pancake' ? 'ktimer' : 'pancake';
+  return { kind: 'lab', lab: S.lastCookKind, sub: '家庭科', prompt: '' };
+}
+Object.assign(LABS, {
+  // ホットケーキ：焼き色が変わっていく。きつね色で止める
+  pancake: {
+    home: true,
+    setup(Q, lv, sl) {
+      Q.prompt = 'ホットケーキを焼く。\nきつね色で止めろ！';
+      Q.speed = [0, 0.18, 0.23, 0.28][lv]; Q.mid = 0.6; Q.tol = [0, 0.13, 0.11, 0.09][lv] * (1 - sl / 200);
+      Q.html = '<div class="fpan"><i id="labVal"></i></div>';
+    },
+    draw(Q, c) {
+      const a = Q.mid - 0.13, b = Q.mid + 0.13;
+      el('labVal').style.background = c < a ? mix('#fbf0c4', '#ecc678', Math.max(0, c) / a) : c < b ? mix('#e0a048', '#c67c2c', (c - a) / (b - a)) : mix('#7a4218', '#1d1410', Math.min(1, (c - b) / 0.22));
+    },
+    judge(Q, c) { return { ok: Math.abs(c - Q.mid) <= Q.tol, cause: c < Q.mid ? 'ホットケーキが生焼けだった' : 'ホットケーキを真っ黒にこがした' }; },
+    over(Q, c) { return c >= 1.05 ? 'ホットケーキを炭にした' : null; },
+  },
+  // キッチンタイマー：ちょうど3分で止める。中学生レベルからは、途中で電池が切れて数字が消える（心の中で数える）
+  ktimer: {
+    home: true,
+    setup(Q, lv, sl) {
+      Q.from = rand(3.6, 5); Q.tol = [0, 0.4, 0.55, 0.45][lv] * (1 - sl / 250); Q.hide = lv >= 2 ? 1.7 : -9;
+      Q.prompt = '卵をゆでる。\nちょうど3分で止めろ！';
+      Q.speed = 0;
+      Q.html = '<div class="ktimer"><b id="labVal"></b><span>キッチンタイマー</span></div>';
+    },
+    draw(Q, c, t) {
+      const left = Q.from - Math.max(0, t), s = 180 - left, v = el('labVal');
+      v.innerHTML = left < Q.hide ? '&nbsp;' : `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+      v.style.opacity = left < Q.hide + 0.6 && left > Q.hide && Math.floor(t * 12) % 2 ? 0.25 : 1;
+    },
+    judge(Q, c, t) { const d = t - Q.from; return { ok: Math.abs(d) <= Q.tol, cause: d < 0 ? 'ゆで卵が、まだ生だった' : 'ゆで卵を、カチカチにした' }; },
+    over(Q, c, t) { return t > Q.from + 2 ? 'ゆで卵を、カチカチにした' : null; },
+  },
+});
+
+// ===== 限定の学校行事（月550円から）：犬・避難訓練・アルバムの写真 =====
+// 図鑑（学校行事の数）には数えない。値は、その時間帯に起きてよいか
+const MEMBER_EVENTS = { dog: () => true, drill: () => true, photo: (ph) => ph.students !== 'none' };
+function pickMemberEvent(ph) {
+  if (lvl() < 1 || DEV.on) return null;
+  const seen = S.memSeen, ids = Object.keys(MEMBER_EVENTS).filter((k) => MEMBER_EVENTS[k](ph) && !S.usedEv.has(k));
+  const fresh = ids.filter((k) => !seen.has(k)), list = fresh.length ? fresh : ids;   // ひと通り見たあとは、たまに出る
+  if (!list.length || Math.random() >= P.memberEventRate * (fresh.length ? 1 : 0.4)) return null;
+  const t = pick(list); seen.add(t); S.usedEv.add(t);
+  return t;
+}
+function track(g) { people.push(g); return g; }    // 途中でやり直しても、人物といっしょに片づく
+function doorShut() { doorEl.style.transform = doorEl.style.transform.split(' rotateY(-60deg)').join(''); }
+function doorOpen() { doorShut(); doorEl.style.transform += ' rotateY(-60deg)'; noise(0.2, 400, 0.3, 'lowpass'); }
+function frontZ() { return isLab(S.room) ? -782 : -752; }   // 教卓と、いちばん前の机の間の通り道
+const MEV = {
+  // ----- 犬が教室に入ってくる -----
+  // 先生はずっと犬を見ている＝犬が遠い間は寝放題。犬が自分の机に来ると、先生もこっちを見る
+  // 目を閉じていても、つめの音（チャッチャッ）の大きさで近さが分かる。来る前に「ワン！」とほえる
+  dog: {
+    start(E) {
+      S.tState = 'event'; teacher.writing = false;
+      const g = track(group(cam, ROOM.w / 2 + 40, 0, DOOR_Z, -90)), c = '#c98a4b', w = '#fbf3e2';
+      const b = group(g, 0, 0, 0);
+      box(b, 0, -34, 0, 22, 20, 44, c);
+      face(b, { w: 18, h: 16, x: 0, y: -31, z: 22.6, bg: w });
+      const hd = group(b, 0, -52, 24);
+      box(hd, 0, 0, 0, 24, 22, 20, c, { front: `linear-gradient(${c} 0 40%,${w} 40%)` });
+      box(hd, 0, 5, 14, 12, 9, 10, w);
+      face(hd, { w: 6, h: 4, x: 0, y: 2, z: 19.6, bg: '#2b2622' });
+      for (const s of [-1, 1]) { face(hd, { w: 3.5, h: 4.5, x: s * 6.5, y: -3, z: 10.6, bg: '#2b2622' }); box(hd, s * 9, -14, -2, 7, 9, 5, '#a06e3c'); }
+      E.tongue = face(hd, { w: 5, h: 8, x: 0, y: 13, z: 19.8, bg: '#f07f8c' });
+      box(b, 0, -42, 13, 23, 4, 14, '#c8322a');                         // 首輪
+      E.legs = [[-7, 15], [7, 15], [-7, -15], [7, -15]].map(([x, z]) => { const l = group(b, x, -26, z); l.dataset.p = `translate3d(${x}px,-26px,${z}px)`; box(l, 0, 13, 0, 6, 26, 7, z > 0 ? w : c); return l; });
+      E.tail = group(b, 0, -44, -22); box(E.tail, 0, -8, 0, 7, 18, 7, c); box(E.tail, 0, -17, 5, 7, 7, 10, w);
+      E.g = g; E.b = b; E.hd = hd;
+      const fz = frontZ(), m = S.room === 'music' ? -1 : 1, st = WALK_STOP[S.room], my = isLab(S.room) ? [-132, -250] : [st.sx, st.sz - S.seatZ],   // 台のある部屋では、台のかげにならない所
+         ax = [st.ax, my[1]], top = [st.ax, fz], out = ROOM.w / 2 - 34;
+      // 通り道。3つ目＝着いたときにすること。教室の前をうろうろ →（よその机へ寄り道）→ 自分の机へ → ドアから出ていく
+      const far = S.phase.key === 'midnight' ? [[-380, fz, 'sniff'], [-120, fz]] : isLab(S.room) ? [[140, fz], [140, -590, 'sniff'], [140, fz]] : [[240 * m, fz], [240 * m, -430, 'sniff'], [240 * m, fz]];
+      E.path = [[out, DOOR_Z], [out, fz], [-300 * m, fz, 'sniff']].concat(Math.random() < 0.6 ? far : [], [[...top, 'bark'], ax, [...my, 'sit'], ax, top, [out, fz], [out, DOOR_Z], [ROOM.w / 2 + 60, DOOR_Z]]);
+      E.x = ROOM.w / 2 + 60; E.z = DOOR_Z; E.n = 0; E.ry = -90; E.wait = 0;
+      doorOpen(); this.bark(0.5); cue('ワンッ', 0.8);
+      later(0.6, () => { if (S.event === E) say('うわっ、犬!? どこから入ってきた', speakerName()); });
+    },
+    bark(v) { [0, 0.2].forEach((t) => { tone(430, t, 0.09, 0.22 * v, 'sawtooth'); tone(300, t + 0.05, 0.08, 0.18 * v, 'square'); }); noise(0.07, 900, 0.3 * v, 'bandpass'); },
+    step(E, dt) {
+      let moving = false;
+      if (E.wait > 0) {
+        if ((E.wait -= dt) <= 0 && E.did === 'sit') turnHeads(false);
+      } else {
+        const p = E.path[E.n], dx = p[0] - E.x, dz = p[1] - E.z, d = Math.hypot(dx, dz), v = 360 * dt;
+        moving = true;
+        if (d > 1) { const to = Math.atan2(dx, dz) * 180 / Math.PI; E.ry += (((to - E.ry) % 360 + 540) % 360 - 180) * Math.min(1, dt * 12); }
+        if (d <= v) {
+          E.x = p[0]; E.z = p[1]; E.n++; E.did = p[2];
+          if (E.n >= E.path.length) return this.end(E);
+          if (p[2] === 'sniff') E.wait = rand(0.8, 1.3);
+          if (p[2] === 'bark') { E.wait = 0.7; E.ry = lookAtMe(E.x, E.z); this.bark(1); cue('ワン！', 0.8); }
+          if (p[2] === 'sit') { E.wait = 1.7; E.ry = lookAtMe(E.x, E.z); turnHeads(true); }
+        } else { E.x += dx / d * v; E.z += dz / d * v; }
+      }
+      const did = E.wait > 0 ? E.did : '', sit = did === 'sit', run = E.t * 17;
+      at3(E.g, E.x, (E.z > ROOM.front + 140 ? 0 : -20) - (moving ? Math.abs(Math.sin(run)) * 5 : 0), E.z, `rotateY(${E.ry.toFixed(1)}deg)`);
+      E.b.style.transform = `translate3d(0px,${sit ? 6 : 0}px,0px) rotateX(${sit ? 22 : 0}deg)`;
+      E.hd.style.transform = `translate3d(0px,-52px,24px) rotateX(${did === 'sniff' ? (-34 + Math.sin(E.t * 16) * 6).toFixed(1) : sit ? -14 : 0}deg)`;
+      E.legs.forEach((l, i) => { l.style.transform = l.dataset.p + ` rotateX(${moving ? (Math.sin(run + (i % 3 ? Math.PI : 0)) * 38).toFixed(1) : sit ? (i > 1 ? 62 : -22) : 0}deg)`; });
+      E.tail.style.transform = `translate3d(0px,-44px,-22px) rotateZ(${(Math.sin(E.t * (sit ? 26 : 13)) * 30).toFixed(1)}deg)`;
+      E.tongue.style.visibility = sit ? '' : 'hidden';
+      if ((E.paw = (E.paw || 0) - dt) <= 0) {
+        if (moving) { noise(0.03, 2600, 0.04 + 0.5 * Math.max(0, 1 - Math.hypot(E.x, E.z + S.seatZ) / 800) ** 2); E.paw = 0.11; }
+        else if (sit) { noise(0.13, 1100, 0.22, 'bandpass'); E.paw = 0.24; }
+      }
+      // 先生は犬のほうを向く。自分の列を走ってくるときと、机の横にいるときは、こっちも目に入る
+      const see = Math.abs(E.x) < 150 && E.z > (S.seatZ ? -800 : -470) && E.n > E.path.findIndex((p) => p[2] === 'bark') && (E.z > frontZ() + 1);
+      if (see && !teacher.facing) { checkSafe(); S.turns++; }
+      teacher.facing = see;
+      teacher.setMood(sit ? 'sus' : 'normal');
+      teacher.g.style.transition = 'transform .15s linear';
+      teacher.g.style.transform = `translate3d(${TX}px,-20px,${TZ}px) rotateY(${(Math.atan2(E.x - TX, E.z - TZ) * 180 / Math.PI).toFixed(1)}deg)`;
+    },
+    end(E) { E.g.remove(); doorShut(); S.event = null; teacher.facing = false; S.tState = 'board'; S.tTimer = rand(P.boardMin, P.boardMax); turnTeacher(false); say('……えー、どこまでやったっけ', speakerName()); },
+  },
+  // ----- 避難訓練 -----
+  // 机の下は、先生から見えない＝寝放題。ただし先生は見回りに来て、机の下をのぞき込む。見えるのは足だけ。近くで足音が止まったら起きる
+  drill: {
+    start(E) { S.tState = 'event'; teacher.writing = false; E.stage = 'bell'; E.ring = 0; cue('ジリリリリリ！', 1.4); },
+    step(E, dt) {
+      if (E.stage === 'bell') {
+        if ((E.ring -= dt) <= 0) { tone(980, 0, 0.06, 0.1, 'square'); tone(1240, 0.03, 0.05, 0.08, 'square'); E.ring = 0.075; }
+        if (E.t > 1.1 && !E.said) { E.said = true; say('訓練です。机の下に、かくれてください', '校内放送'); }
+        if (E.t > 1.9) this.hide(E);
+        return;
+      }
+      let seen = false;
+      if (E.stage === 'go') {
+        const p = E.path[E.n], dx = p[0] - E.x, dz = p[1] - E.z, d = Math.hypot(dx, dz), v = 250 * dt;
+        if (d > 1) E.ry = Math.atan2(dx, dz) * 180 / Math.PI;
+        if (d <= v) {
+          E.x = p[0]; E.z = p[1]; E.n++;
+          if (E.n >= E.path.length) return this.end(E);
+          if (p[2]) { E.stage = 'stop'; E.t = 0; E.me = p[2] === 'me'; }
+        } else { E.x += dx / d * v; E.z += dz / d * v; }
+        if ((E.step = (E.step || 0) - dt) <= 0) { footstep(0.12 + 0.85 * Math.max(0, 1 - Math.hypot(E.x, E.z + S.seatZ) / 800) ** 1.5); E.step = 0.36; }
+      } else {
+        const to = E.me ? lookAtMe(E.x, E.z) : -90;
+        if (E.stage === 'stop') { E.ry += (((to - E.ry) % 360 + 540) % 360 - 180) * Math.min(1, dt * 9); if (E.t > P.drillWarn) { E.stage = 'look'; E.t = 0; if (E.me) { checkSafe(); S.turns++; } } }
+        else if (E.stage === 'look') { E.low = Math.min(1, E.low + dt * 6); seen = E.me; if (E.t > 1.3) E.stage = 'up'; }
+        else { E.low = Math.max(0, E.low - dt * 6); if (E.low <= 0) { E.stage = 'go'; E.t = 0; } }
+      }
+      teacher.facing = seen;
+      teacher.setMood(E.stage === 'look' ? 'sus' : 'normal');
+      teacherAt(E.x, E.z, E.ry, E.stage === 'go' ? Math.abs(Math.sin(E.t * 9)) * 3 : -112 * E.low);
+    },
+    // 机の下へ。上に見えるのは、自分の机の裏側と脚
+    hide(E) {
+      S.camLiftTo = -1; noise(0.5, 260, 0.6, 'lowpass');
+      const W = isLab(S.room) ? 140 : 110, U = E.under = track(group(cam, 0, 0, -(S.seatZ || 0)));
+      face(U, { w: W, h: 130, x: 0, y: -75, z: -40, rx: 90, bg: 'repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 24px),linear-gradient(#8a6238,#4c341d)' });
+      face(U, { w: W, h: 7, x: 0, y: -72, z: -104, bg: '#6d4b2a' });
+      for (const s of [-1, 1]) face(U, { w: 5, h: 73, x: s * (W / 2 - 4), y: -36, z: -102, bg: 'linear-gradient(90deg,#8d969b,#5e676b)' });
+      students.forEach((g, i) => { g.style.transition = `transform .4s ${(i % 5) * 0.05}s`; g.style.transform = g.dataset.base + ' translateY(50px)'; });
+      // 先生の見回り。f＝よその机、me＝自分の机で止まってのぞき込む
+      const st = WALK_STOP[S.room], bz = st.sz - S.seatZ, far = [st.ax, -610, 'f'], mid = [st.ax, isLab(S.room) ? -420 : -400, 'f'], me = [st.sx, bz, 'me'], back = [st.ax, bz];
+      const plan = S.seatZ ? [me] : pick([[far, back, me, back], [mid, back, me, back], [back, me, back, mid], [far, mid, back, me, back]]);
+      E.path = [[st.ax, TZ]].concat(plan, [[st.ax, TZ], [TX, TZ]]);
+      E.x = TX; E.z = TZ; E.n = 0; E.t = 0; E.ry = 0; E.low = 0; E.stage = 'go';
+      teacher.g.style.transition = 'none';
+    },
+    end(E) {
+      E.under.remove(); S.camLiftTo = 0; S.event = null; teacher.facing = false;
+      [784, 988, 1175].forEach((f, i) => tone(f, i * 0.2, 0.3, 0.1, 'triangle'));
+      say('訓練、終わります。席にもどってください', '校内放送'); noise(0.4, 300, 0.4, 'lowpass');
+      standStudents(false);
+      S.tState = 'board'; S.tTimer = rand(P.boardMin, P.boardMax); turnTeacher(false, true); teacher.setMood('normal');
+    },
+  },
+  // ----- 卒業アルバムの写真 -----
+  // 先生も後ろに並ぶので、だれも見ていない＝寝放題。シャッターの瞬間だけ、目を開けていればいい。閉じていたら、その顔が写真に残る（×1）
+  photo: {
+    start(E) {
+      S.tState = 'event'; teacher.writing = false; E.stage = 'in'; E.shots = Math.random() < 0.5 ? 2 : 1; E.fake = Math.random() < 0.45;
+      E.fz = frontZ(); E.to = S.room === 'music' ? -10 : 10;
+      E.a = buildAdult({ suit: '#8a7a4e', pants: '#4b4f58', hair: '#3a2c24', tie: '#fbf7ea', cap: '#5a4a34' }, ROOM.w / 2 + 40, 0, E.fz, -90);
+      const c = group(E.a.g, 0, 0, 52);
+      for (const s of [-1, 0, 1]) face(c, { w: 4, h: 134, x: s * 18, y: -66, z: s ? 6 : -14, rz: s * -15, bg: '#2b2b2e' });
+      box(c, 0, -146, 0, 46, 32, 24, '#2b2b2e'); box(c, 0, -166, 0, 18, 9, 14, '#3a3a3e');
+      face(c, { w: 26, h: 26, x: 0, y: -145, z: 13, cls: 'lens' });
+      doorOpen(); say('卒業アルバムの写真、撮りまーす', 'カメラマン');
+    },
+    next(E, stage, w) { E.stage = stage; E.t = 0; E.w = w; },
+    walk(E, k, ry) { at3(E.a.g, lerp(ROOM.w / 2 + 40, E.to, k), -Math.abs(Math.sin(E.t * 9)) * 3, E.fz, `rotateY(${ry}deg)`); },
+    step(E, dt) {
+      if (E.stage === 'in' || E.stage === 'out') if ((E.step = (E.step || 0) - dt) <= 0) { footstep(0.25); E.step = 0.34; }
+      if (E.stage === 'in') {
+        const k = Math.min(1, E.t / 1.9);
+        this.walk(E, k, k < 1 ? -90 : 0);
+        if (E.t > 1 && !E.gone) { E.gone = true; teacher.g.style.display = 'none'; say('じゃあ、先生は後ろに並ぶか', speakerName()); }
+        if (k >= 1) { doorShut(); this.next(E, 'aim', rand(2.6, 4.6)); }
+        return;
+      }
+      if (E.stage === 'out') {
+        const k = Math.min(1, E.t / E.w);
+        this.walk(E, 1 - k, 90);
+        if (k >= 1) {
+          doorShut(); E.a.g.remove(); S.event = null;
+          teacher.g.style.display = ''; turnTeacher(true, true); teacher.setMood('normal');
+          S.tState = 'face'; S.tTimer = faceTime(1.6); S.callDelay = 99; S.calling = false; S.turns++; checkSafe();
+          say('さあ、続きをやるぞ', speakerName());
+        }
+        return;
+      }
+      if (E.t <= E.w) return;
+      if (E.stage === 'aim') {
+        say('いきますよー……', 'カメラマン');
+        if (E.fake) { E.fake = false; this.next(E, 'oops', rand(1.5, 2.2)); } else this.next(E, 'ready', rand(1.4, 3));
+      } else if (E.stage === 'oops') { say('あ、フタがついたままでした', 'カメラマン'); this.next(E, 'aim', rand(2.2, 3.4)); }
+      else if (E.stage === 'ready') { say('はい、チーズ！', 'カメラマン'); tone(1560, 0, 0.09, 0.12, 'triangle'); this.next(E, 'snap', Math.max(P.snapSec, P.snapMin * tempo())); }
+      else if (E.stage === 'snap') this.shoot(E);
+      else if (E.stage === 'more') { say('もう1枚、いきまーす', 'カメラマン'); this.next(E, 'aim', rand(1.4, 3.6)); }
+      else if (E.stage === 'end') { say('ありがとうございましたー', 'カメラマン'); this.next(E, 'out', 1.8); doorOpen(); }
+    },
+    // シャッター
+    shoot(E) {
+      const shut = S.lid > P.caughtLid, d = document.createElement('div');
+      flashWhite(); noise(0.05, 3000, 0.5); later(0.09, () => noise(0.06, 1800, 0.4));
+      d.innerHTML = classPhoto(shut);
+      later(0.35, () => { showSheet(d, 'photoSheet', 2.8); if (shut) sfxNg(); });
+      if (!shut) { checkSafe(); this.next(E, --E.shots > 0 ? 'more' : 'end', 2.2); return; }
+      S.misses++; S.lastCause = '卒業アルバムに、寝顔で写った'; updateMisses(); S.holding = false;
+      this.next(E, 'end', 2.6);
+      if (S.misses >= P.maxMiss) { E.w = 99; later(2.4, () => gameOver('miss')); }
+    },
+  },
+};
+// できあがった集合写真。自分（真ん中）が、目を開けて写るか、寝顔で写るか
+function classPhoto(shut) {
+  const few = S.phase.students === 'few', T = S.teacherLook || S.phase.teacher, L = STUDENT_LOOKS;
+  const kid = (x, y, s, o) => {
+    const z = o.me && shut;
+    const eye = z ? '<path d="M-8-1q3.5 3 7 0M3-1q3.5 3 7 0" stroke="#2b2622" stroke-width="1.8" fill="none"/>' : '<circle cx="-5" cy="-1" r="2" fill="#2b2622"/><circle cx="6" cy="-1" r="2" fill="#2b2622"/>';
+    const mouth = z ? '<ellipse cx="1" cy="8" rx="3.5" ry="4" fill="#7a2b2b"/><path d="M4 10q3 4 1 9" stroke="#8fcdf0" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<path d="M-4 6q5 5 10 0" stroke="#2b2622" stroke-width="1.8" fill="none"/>';
+    const peace = o.peace ? '<g transform="translate(24 12)"><rect x="-4" y="-2" width="9" height="9" fill="#efcfae"/><path d="M-2-1l-3-10M3-1l3-10" stroke="#efcfae" stroke-width="3.5"/></g>' : '';
+    return `<g transform="translate(${x} ${y}) scale(${s})${z ? ' rotate(13)' : ''}"><rect x="-19" y="15" width="38" height="50" fill="${o.uni}"/><path d="M-7 15h14L0 27Z" fill="#fff"/>${o.tie ? `<path d="M-2 18h4l1 17h-6Z" fill="${o.tie}"/>` : ''}${o.long ? `<rect x="-17" y="-12" width="34" height="32" fill="${o.hair}"/>` : ''}<rect x="-14" y="-15" width="28" height="29" fill="#efcfae"/><path d="M-15-19h30v11h-6l-3-3h-13l-3 5h-5Z" fill="${o.hair}"/>${eye}${mouth}${peace}</g>`;
+  };
+  let h = kid(196, 34, 0.92, { hair: T.hair, uni: T.suit, tie: T.tie });
+  if (!few) [30, 72, 114, 156, 238].forEach((x, i) => { h += kid(x, 50 + (i % 2) * 3, 0.82, L[i]); });
+  if (!few) [92, 186].forEach((x, i) => { h += kid(x, 98, 1, L[i + 3]); });
+  [44, 232].forEach((x, i) => { h += kid(x, 98, 1, { ...L[i + 1], peace: i }); });
+  h += kid(139, 95, 1.14, { me: true, hair: '#1f1a17', uni: '#2c3550' });
+  return `<svg viewBox="0 0 270 150"><rect width="270" height="150" fill="${{ evening: '#f2c79a', dawn: '#f3d3d6' }[S.phase.key] || '#efe6d4'}"/><rect x="16" y="4" width="238" height="70" fill="#3a634c" stroke="#8a5a33" stroke-width="5"/>${h}</svg><p>卒業アルバム</p>`;
+}
+// 終わり方に関係なく、限定の行事の後始末をする（アウト・やり直しのとき）
+function clearMember() {
+  const E = S.event;
+  if (E && MEMBER_EVENTS[E.type]) { doorShut(); [E.g, E.under, E.a && E.a.g].forEach((x) => { if (x) x.remove(); }); S.event = null; }
+  S.camLiftTo = 0;
+}
+
+// ===== 机まわりの着せかえ（月550円から） =====
+function round(fs, r) { fs.forEach((f) => { f.style.borderRadius = r + 'px'; }); return fs; }
+function box2(parent, ...a) { const n = parent.children.length; box(parent, ...a); return [...parent.children].slice(n); }   // 作った面を返す box
+// 小さな絵：10倍の大きさで描いて縮める（近くで見ても、ぼやけない）
+function pic(g, o) { const f = face(g, { ...o, w: o.w * 10, h: o.h * 10 }); f.style.transform += ' scale(.1)'; return f; }
+function mat(g, color, pat) { round([face(g, { w: 62, h: 42, x: 0, y: -0.3, z: 0, rx: 90, bg: `${pat},${color}` })], 3); }
+function noteBook(g, color, pat) { face(g, { w: 40, h: 28, x: -8, y: -0.8, z: 1, rx: 90, rz: -6, bg: `linear-gradient(90deg,transparent 48%,rgba(0,0,0,.14) 48% 52%,transparent 52%),${pat},${color}` }); }
+function penCase(g, color, side) { round(box2(g, side ? 26 : 23, -3, 13, 20, 5, 8, color, { top: `linear-gradient(${shade(color, 1.1)} 0 42%,#fff8d8 42% 54%,${shade(color, 1.1)} 54%)` }), 2); }
+const IDOL = '<svg viewBox="0 0 46 66" width="230" height="330"><path d="M10 8Q23-3 36 8L42 30L38 62H8L4 30Z" fill="rgba(255,255,255,.88)" stroke="#fff" stroke-width="2"/><path d="M9 10h28l5 26-7 4H11L4 36Z" fill="#ff8fb8"/><rect x="12" y="14" width="22" height="19" fill="#f6d6b8"/><path d="M12 14h22v7l-5-3-6 3-6-3-5 4Z" fill="#ff8fb8"/><circle cx="18" cy="25" r="1.9" fill="#2b2622"/><circle cx="28" cy="25" r="1.9" fill="#2b2622"/><path d="M20 29q3 2.5 6 0" stroke="#c8322a" stroke-width="1.5" fill="none"/><path d="M14 35h18l6 20H8Z" fill="#7a5fd0"/><path d="M8 55h30l2 6H6Z" fill="#fff2a8"/><path d="M8 12l-5-5 7-1ZM38 12l5-5-7-1Z" fill="#fff2a8"/></svg>';
+// put(g, side)：机の上に物を置く。g の原点は天板のまん中。side＝まん中がふさがっている部屋（美術室・調理室）
+const DESK_SKINS = [
+  { id: '', name: 'ふつう' },
+  { id: 'neko', name: 'ねこ', put(g, side) {
+    mat(g, '#f6d9a8', 'radial-gradient(circle at 50% 60%,#e2a85e 0 5px,transparent 6px) 0 0/22px 22px');
+    if (!side) noteBook(g, '#fff', 'radial-gradient(circle at 74% 62%,#ef9ab0 0 5px,transparent 5.5px),radial-gradient(circle at 60% 40%,#ef9ab0 0 2.5px,transparent 3px),radial-gradient(circle at 74% 32%,#ef9ab0 0 2.5px,transparent 3px),radial-gradient(circle at 88% 40%,#ef9ab0 0 2.5px,transparent 3px)');
+    // 丸くなって寝ている三毛ねこ。おなかが、ゆっくり上下する
+    const c = group(g, side ? 34 : 20, 0, -12, side ? 8 : -24), fur = '#fbf3e2', or = '#e39a4a', bk = '#4a4038';
+    const b = group(c, 0, 0, 0); b.classList.add('breath');
+    round(box2(b, 0, -7, 0, 27, 14, 17, fur, { front: `linear-gradient(90deg,${fur} 0 30%,${or} 30% 62%,${fur} 62% 74%,${bk} 74%)`, top: `linear-gradient(90deg,${fur} 0 26%,${or} 26% 60%,${bk} 60%)` }), 5);
+    const h = group(c, -11, -8, 7);
+    round(box2(h, 0, 0, 0, 14, 12, 11, fur, { front: `linear-gradient(90deg,${or} 0 40%,${fur} 40%)`, top: `linear-gradient(90deg,${or} 0 45%,${bk} 45%)` }), 3);
+    pic(h, { w: 14, h: 12, x: 0, y: 0, z: 5.9, html: '<svg viewBox="0 0 28 24" width="140" height="120"><path d="M5 12q3 3 6 0M17 12q3 3 6 0" stroke="#2b2622" stroke-width="1.8" fill="none"/><path d="M12.5 15h3l-1.5 2Z" fill="#e07a8a"/><path d="M14 17q-2 3-4 1M14 17q2 3 4 1" stroke="#2b2622" stroke-width="1.2" fill="none"/></svg>' });
+    for (const [s, col] of [[-1, or], [1, bk]]) pic(h, { w: 6, h: 6, x: s * 4.5, y: -8, z: 2, bg: col }).style.clipPath = 'polygon(50% 0,100% 100%,0 100%)';
+    round([face(c, { w: 22, h: 5, x: 5, y: -2.5, z: 10.5, bg: `linear-gradient(90deg,${bk} 0 30%,${or} 30%)` })], 3);   // しっぽ
+    penCase(g, '#ef9ab0', side);
+  } },
+  { id: 'oshi', name: '推し活', put(g, side) {
+    mat(g, '#cdb5ee', 'radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/10px 10px');
+    if (!side) noteBook(g, '#ffd3e4', 'radial-gradient(circle at 74% 50%,#ff6f9f 0 6px,transparent 6.5px)');
+    // アクリルスタンド
+    const a = group(g, side ? -31 : -23, 0, -16, 14);
+    face(a, { w: 20, h: 7, x: 0, y: -0.5, z: 2, rx: 90, bg: 'rgba(255,255,255,.75)' });
+    pic(a, { w: 23, h: 33, x: 0, y: -16.5, z: 0, html: IDOL });
+    // ペンライト（ゆっくり色が変わる）
+    const p = group(g, side ? 30 : 25, 0, -15, 0);
+    face(p, { w: 5, h: 11, x: 0, y: -5.5, z: 0, bg: 'linear-gradient(90deg,#d9d9e2,#fff,#b9b9c6)' });
+    face(p, { w: 6.5, h: 21, x: 0, y: -21, z: 0, cls: 'penlight' });
+    penCase(g, '#7a5fd0', side);
+  } },
+  { id: 'makura', name: '本気の枕', put(g, side) {
+    mat(g, '#8fb0d8', 'repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 3px,transparent 3px 11px)');
+    const p = group(g, side ? -29 : -7, 0, side ? -10 : -3, side ? 20 : 4);
+    round(box2(p, 0, -5, 0, side ? 20 : 40, 10, side ? 18 : 27, '#fdfbf4', { top: 'radial-gradient(ellipse at 50% 55%,#d3dbe8 0,#fdfbf4 62%)', front: 'linear-gradient(#fff,#d3dae6)' }), 6);
+    // 目ざまし時計
+    const c = group(g, side ? 30 : 23, 0, -14, -14);
+    for (const s of [-1, 1]) { face(c, { w: 3, h: 6, x: s * 6, y: -2, z: 0, rz: s * -22, bg: '#8a2a24' }); round([face(c, { w: 9, h: 7, x: s * 6, y: -21, z: -1, rz: s * 28, bg: 'linear-gradient(#ffe07a,#d49a2c)' })], 4); }
+    round([face(c, { w: 21, h: 21, x: 0, y: -12, z: -3, bg: '#8a2a24' }), face(c, { w: 21, h: 21, x: 0, y: -12, z: 0, cls: 'alarmF' })], 11);
+  } },
+];
+function deskSkin() { return (lvl() >= 1 && DESK_SKINS.find((k) => k.id === store(DESK_KEY))) || DESK_SKINS[0]; }
+// 今の部屋の自分の机に、着せかえを置く（部屋を作り直したとき・選び直したとき・段が変わったとき）
+let skinG = null;
+function dressDesk() {
+  if (skinG) { skinG.remove(); skinG = null; }
+  const k = deskSkin(), full = S.room === 'art' || S.room === 'cook';
+  deskBase.forEach((e) => { e.style.display = k.put || full ? 'none' : ''; });   // いつものノートと筆箱
+  if (!k.put) return;
+  skinG = group(roomG, 0, isLab(S.room) ? -83.6 : -76.8, (isLab(S.room) ? -78 : -70) - (S.seatZ || 0));
+  k.put(skinG, full);
+}
+
+// ===== 最初の画面：着せかえと時間割を選ぶ。合言葉なしの人にも、何があるか見せる =====
+let peek = null;   // 押した着せかえ（小さな見本を出す。鍵つきの物も見られる）
+function drawPerks() {
+  const L = lvl(), desk = deskSkin().id, plus = plusOn();
+  const btn = (attr, on, lock, name) => `<button type="button" ${attr} class="${on ? 'on' : ''}${lock ? ' lock' : ''}">${lock ? '★ ' : ''}${name}</button>`;
+  el('perks').innerHTML = `<div class="pLabel">机まわり</div><div class="pRow">${DESK_SKINS.map((k) => btn(`data-desk="${k.id}"`, k.id === desk, k.put && L < 1, k.name)).join('')}</div>`
+    + '<div id="deskView" class="hidden"></div>'
+    + `<div class="pLabel">時間割</div><div class="pRow">${btn('data-table=""', !plus, false, 'いつもの6教科')}${btn('data-table="plus"', plus, L < 2, '美術・家庭科入り')}</div>`
+    + '<div id="perkNote"></div>';
+  const v = el('deskView'), k = DESK_SKINS.find((x) => x.id === peek);
+  if (!k || !k.put) return;
+  v.classList.remove('hidden');
+  const s = document.createElement('div'); s.className = 'g deskModel'; v.appendChild(s);
+  box(s, 0, 2.5, 0, 66, 5, 46, '#c79a64'); box(s, 0, 12, 0, 60, 14, 40, '#9aa3a8');
+  k.put(s, false);
+}
+function perkNote(need) {
+  el('perkNote').innerHTML = need >= 2 && lvl() === 1 ? 'ごはんプランのおまけです。' : '月額メンバー限定です。<br>下の「★ 月額メンバーの方はこちら」から。';
+  const door = document.querySelector('#startScreen [data-gh-member]');
+  if (door) door.scrollIntoView({ block: 'nearest' });
+}
+function refreshTitle() { loadRecords(); S.timetable = {}; renderTimetable(); if (!DEV.on) updateTitleRecord(); }
+el('perks').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const desk = b.dataset.desk, need = desk !== undefined ? (desk ? 1 : 0) : b.dataset.table ? 2 : 0, lock = need > lvl();
+  if (desk !== undefined) { peek = desk; if (!lock) { store(DESK_KEY, desk); dressDesk(); } }
+  else if (!lock) { store(TABLE_KEY, b.dataset.table); refreshTitle(); }
+  drawPerks();
+  if (lock) perkNote(need);
+});
+// 合言葉が入った・切れた：読み込み直さずに、鍵の表示・机・通知表の印を描き直す
+window.addEventListener('gh-member', () => {
+  if (mode === 'title') refreshTitle();
+  drawPerks(); dressDesk();
+  if (mode === 'over' && S.result) makeCard();
+});
+
 // ===== 組み立て =====
 buildRoom('classroom');
 Object.assign(S, { sleep: P.sleepStart, lid: 0, period: 0, lessonT: 0, timetable: {}, used: new Set() });
@@ -3492,7 +4294,9 @@ buildPeople(PHASES[0]);
 renderTimetable();
 el('chalk').textContent = SUBJECTS['国語'].board[1][0];
 el('boardDate').textContent = '十一月十九日（木）　日直　佐藤';
+loadRecords();
 updateTitleRecord();
+drawPerks();
 if (DEV.on) buildDevPanel();
 requestAnimationFrame(loop);
 </script>
@@ -3559,6 +4363,10 @@ requestAnimationFrame(loop);
 })();
 </script>
 <!-- アクセス解析ここまで -->
+<script>
+// 応援欄に出す、このゲームの月額メンバーのおまけ（gunhana-support.js が読む）
+window.GH_PERKS=[["月550円",["限定の学校行事3つ（犬・避難訓練・写真）","机の着せかえ3つ（ねこ・推し活・枕）","通知表に「★ サポーター」の印"]],["月1,100円",["月550円のおまけを全部","＋ 新しい教科2つ（美術・家庭科）"]],["月3,300円",["月1,100円と月550円のおまけを全部","＋ 月に1つ、出来事や問題をリクエスト"]]];
+</script>
 <script src="https://gunhana.com/gunhana-support.js" defer></script>
 </body>
 </html>
