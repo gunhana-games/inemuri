@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script src="lang/lang.js?v=848de8d"></script>
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>うとうと学園</title>
 <!-- 検索やSNSで表示される説明・カード画像（公開先：https://gunhana.com/inemuri/） -->
@@ -337,6 +338,14 @@
   #award small { display: block; font-size: 13px; color: #555; }
   #award.on { animation: awardPop 2.3s ease-out forwards; }
   @keyframes awardPop { 0% { opacity: 0; transform: translateX(-50%) scale(.6); } 10% { opacity: 1; transform: translateX(-50%) scale(1.08); } 18% { transform: translateX(-50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-12px); } }
+  /* ほかの言語の時だけの見た目 */
+  html:lang(en) #ttable { width: 200px; } html:lang(en) #ttTitle { letter-spacing: 0; }
+  html:lang(en) .tt-row .s { width: auto; letter-spacing: 0; white-space: nowrap; }
+  @media (max-width: 480px) { html:lang(en) #ttable { width: 176px; } }
+  html:not(:lang(ja)) #banner small { padding: 0 34px; }
+  html:lang(en) .tt-row.done::after { content: "✓"; } html:lang(zh-Hans) .tt-row.done::after { content: "完"; } html:lang(ko) .tt-row.done::after { content: "끝"; }
+  html:lang(en) #tip::before { content: "Tip"; } html:lang(zh-Hans) #tip::before { content: "提示"; } html:lang(ko) #tip::before { content: "힌트"; }
+  html:lang(en) #qChoices button.noted::after { content: "✎ Notes"; } html:lang(zh-Hans) #qChoices button.noted::after { content: "✎笔记"; } html:lang(ko) #qChoices button.noted::after { content: "✎노트"; }
   .overlay .nameNote { display: block; margin-top: 4px; font-size: 12px; opacity: .8; }
   .overlay input { font-family: inherit; font-size: 18px; padding: 8px 12px; border-radius: 10px; border: 3px solid #222; width: 9em; text-align: center; margin-top: 6px; }
   #endScreen { background: rgba(20,16,12,.55); justify-content: flex-end; padding-bottom: 24px; gap: 10px; overflow-y: auto; }
@@ -634,7 +643,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   <div id="gauge"><div id="gaugeFill"></div><div id="gaugeLine"></div><span id="gaugeText">眠気</span></div>
   <span id="gaugeNum">0</span>
 </div>
-<div class="bubble" id="bubble"><b id="bubbleWho"></b><span id="bubbleText"></span></div>
+<div class="bubble" id="bubble"><b id="bubbleWho"></b><span id="bubbleText" data-no-lang></span></div>
 <div class="bubble" id="me"></div>
 <div id="cue"></div>
 <div id="safe"></div>
@@ -676,6 +685,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   <button id="startBtn">授業を受ける</button>
   <div class="titleRecord" id="titleRecord"></div>
   <div class="links"><a class="moreGames gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="moreGames" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
+  <div data-gh-lang></div>
   <!-- 月額メンバーのおまけ：机まわりの着せかえ・時間割（drawPerks が書く）と、合言葉の小さな入口（共通ファイルが出す） -->
   <div id="perks"></div>
   <div data-gh-member></div>
@@ -1363,9 +1373,19 @@ function stopMusic() { musicNodes.forEach((o) => { try { o.stop(); } catch (e) {
 const S = { timers: [] };
 let mode = 'title';    // title / play / call / quiz / break / over / pause
 let pausedFrom = null;
-let playerName = store('inemuri-name') || '山田';
-// 名前は6文字まで。日本語入力（変換中）は maxlength がきかないことがあるので、変換が終わった時点でも切る
-const NAME_MAX = 6;
+// 言葉の切りかえ：日本語の時は ''、ほかは 'en' / 'zh' / 'ko'
+const LANG = ghLang.id === 'ja' ? '' : ghLang.id;
+if (LANG) {
+  // 英語の問題の意味は、ほかの問題の言葉と訳を分けるため印を付ける（画面では辞書で置きかわる）。日本の歌は出さない
+  Object.values(ENGLISH).concat([ENGLISH_EASY]).forEach((l) => l.forEach((e) => { e[1] += '（英単語）'; }));
+  MUSIC[1] = MUSIC[1].filter((k) => k !== 'kaeru');
+}
+const NAME0 = T('山田');   // 名前を入れなかった時の名前
+let playerName = store('inemuri-name') || NAME0;
+if (playerName === '山田') playerName = NAME0;
+// 名前は6文字まで（英語は10文字まで）。日本語入力（変換中）は maxlength がきかないことがあるので、変換が終わった時点でも切る
+const NAME_MAX = LANG === 'en' ? 10 : 6;
+el('nameInput').maxLength = NAME_MAX;
 function cutName(s) { return [...String(s)].slice(0, NAME_MAX).join(''); }
 playerName = cutName(playerName);
 el('nameInput').value = playerName;
@@ -1637,8 +1657,9 @@ function showBanner(t, sub, sub2) {
 }
 // 先生の吹き出し。目を閉じているほど、文字が虫食いになってにじむ
 // 人が読める時間（秒）：文字が多いほど長く
-function readSec(t) { return Math.min(7, 1.2 + [...String(t || '')].length * 0.1); }
+function readSec(t) { return Math.min(7, 1.2 + [...T(String(t || ''))].length * (LANG === 'en' ? 0.055 : 0.1)); }
 function say(text, speaker, garble = false) {
+  text = T(text);   // 1文字ずつ虫食いにするので、先に訳す
   el('bubbleWho').textContent = speaker || '';
   S.talk = { text, garble, ranks: [...text].map(() => Math.random()), maxLid: garble ? S.lid : 0 };
   drawBubble();
@@ -1675,7 +1696,7 @@ function cue(t, sec = 0.9) {
   const m = t.match(/^(ピンチ|チャンス)！\s*/);
   if (m) { c.innerHTML = `<span class="tag ${m[1] === 'ピンチ' ? 'pinch' : 'chance'}">${m[1]}！</span>${esc(t.slice(m[0].length))}`; sec = Math.max(sec, P.eventTagSec); }
   else c.textContent = t;
-  c.classList.toggle('big', !m && [...t].length <= 5);
+  c.classList.toggle('big', !m && [...T(t)].length <= (LANG === 'en' ? 10 : 5));
   c.classList.add('on'); S.cueTimer = Math.max(sec, readSec(t));
 }
 
@@ -1712,7 +1733,7 @@ function choiceQ(sub, prompt, ans, wrongs, cause, opt = {}) {
 }
 // 社会の写真問題：教科書でおなじみの肖像画・写真を見て、誰かを答える
 function qPhoto() {
-  const list = PEOPLE[S.level];
+  const list = PEOPLE[LANG ? 3 : S.level];   // ほかの言語では、世界で知られた人物だけ
   const ready = list.filter((p) => PHOTOS_READY.includes(p[0]));
   if (!ready.length) return null;   // このレベルの画像がまだ無いときは、ふつうの問題にする
   const [id, name] = pickFresh(ready, 'ph' + S.level + ':');
@@ -1926,14 +1947,14 @@ function startQuiz() {
   quiz.style.setProperty('--w', (Math.max(0, (sl - 20) / 80) * 5).toFixed(1) + 'px');
   el('qSub').textContent = S.test ? `抜き打ち小テスト　${S.test.n + 1}／3` : `${Q.sub}　${playerName}、答えろ`;
   const pr = el('qPrompt');
-  if (Q.wobble) pr.innerHTML = esc(Q.prompt).replace(esc(Q.wobble), [...Q.wobble].map((c, i) => `<span class="wob" style="animation-delay:${-i * 0.13}s">${c}</span>`).join(''));
-  else pr.innerHTML = esc(Q.prompt).replace(/\n/g, '<br>');
+  if (Q.wobble) pr.innerHTML = esc(T(Q.prompt)).replace(esc(Q.wobble), [...Q.wobble].map((c, i) => `<span class="wob" style="animation-delay:${-i * 0.13}s">${c}</span>`).join(''));
+  else pr.innerHTML = esc(T(Q.prompt)).replace(/\n/g, '<br>');
   const ex = el('qExtra'); ex.innerHTML = '';
   const ch = el('qChoices'); ch.innerHTML = '';
   const shrink = Math.max(0.55, 1 - diff() * 0.015) * (1 - sl / 100 * 0.45) * (Q.hard ? 0.7 : 1);
   // ピンチ：早口。問題文が2秒くらいで消えていく
   pr.style.transition = 'none'; pr.style.opacity = '1';
-  if (S.fastQ && !S.test) { S.fastQ = false; void pr.offsetWidth; pr.style.transition = 'opacity .7s ease 1.6s'; pr.style.opacity = '0.05'; }
+  if (S.fastQ && !S.test) { S.fastQ = false; void pr.offsetWidth; pr.style.transition = `opacity .7s ease ${LANG ? 2.4 : 1.6}s`; pr.style.opacity = '0.05'; }
   Q.limit = (Q.limit || P.quizSec) * shrink;
   Q.t = 0;
   if (Q.kind === 'choice') {
@@ -2028,7 +2049,7 @@ function finishQuiz(ok, cause, myLine) {
     else {
       // 1問まちがえるごとに×1（×が3つになったら、そこで小テストもおしまい）
       sfxNg(); S.test.wrong++;
-      S.misses++; S.lastCause = `抜き打ちテストで${cause}`; updateMisses();
+      S.misses++; S.lastCause = `抜き打ちテストで${T(cause)}`; updateMisses();
       showQResult(false, 'ちがう……', `×${S.misses}`);
     }
     later(1.2, () => {
@@ -3408,7 +3429,7 @@ function gameOver(kind, causeText, who) {
   const ph = phaseOf(reached);
   el('endScore').innerHTML = `${reached}時間目<small>（${esc(S.subject)}）${sec}秒でアウト</small>`;
   el('endSub').textContent = (dayOf(reached) > 1 ? `${dayOf(reached)}日目・` : '') + ph.name;
-  el('endCause').textContent = '死因：' + cause;
+  el('endCause').textContent = '死因：' + T(cause);   // 前に言葉を足す時は、先に訳しておく
   el('endSleep').textContent = `起きていた時間 ${fmtTime(S.awakeTime)}${S.bestCombo > 1 ? `（セーフ最高 ×${S.bestCombo}）` : ''}`;
   el('endRank').textContent = '称号：' + rankOf(reached);
   el('endBest').textContent = reached > prev && prev ? '自己ベスト更新！' : prev ? `自己ベスト ${Math.max(prev, reached)}時間目` : '';
@@ -3449,7 +3470,7 @@ function reportData(r) {
   return {
     name: r.name, plays: r.plays,
     subjects: runSubjects().map((k) => [k, subjectGrade(r.subj[k])]),
-    comment: `${r.cause}。${teacherRemark(r)}`,
+    comment: LANG ? T(r.cause) + (LANG === 'zh' ? '。' : '. ') + T(teacherRemark(r)) : `${r.cause}。${teacherRemark(r)}`,
     stamp: stampText(r.catcher),
     behavior: CHALLENGES.map(([item, note], i) => [item, note, r.got.has(i), r.ever.has(i)]),
     record: { periods: r.reached, awake: r.awake, safeAll: r.safeAll, safe: r.bestCombo, turns: r.turns, called: r.called, correct: r.correct, test: r.tests },
@@ -3459,7 +3480,7 @@ function reportData(r) {
 }
 function shareText() {
   const r = S.result;
-  return `【${TITLE}】${r.reached}時間目（${r.sub}）でアウト\n起きていた時間：${r.awake}\n死因：${r.cause}\n称号：${r.rank}\n#${TITLE}`;
+  return T(`【${TITLE}】${r.reached}時間目（${r.sub}）でアウト\n起きていた時間：${r.awake}\n死因：${r.cause}\n称号：${r.rank}\n#${TITLE}`);
 }
 function shareUrl() { return SITE_URL || (location.protocol.startsWith('http') ? location.href.split(/[?#]/)[0] : ''); }
 // スマホで「画像つきの共有」ができるなら、結果の画像といっしょに共有する。できなければXの投稿画面を開く（文字だけ）
@@ -3574,7 +3595,14 @@ function drawResultCanvas() {
     if (cur) out.push(cur);
     return out;
   }
+  // ほかの言語：max 行に収まるまで字を小さくして書く
+  function wrapFit(s, x, y, maxW, size, lh, max, o) {
+    let L;
+    for (;; size--) { g.font = `${o.w || 700} ${size}px ${o.f || MIN}`; L = ghLang.wrap(g, s, maxW); if (L.length <= max || size <= 12) break; }
+    L.forEach((l, i) => txt(l, x, y + lh * i, size, o));
+  }
   function wrapJa(s, x, y, maxW, size, lh, o = {}) {
+    if (LANG) return wrapFit(s, x, y, maxW, size, lh, 3, o);
     g.font = `${o.w || 700} ${size}px ${o.f || MIN}`;
     const sentences = s.match(/[^。]+。?/g) || [s];
     let yy = y;
@@ -3605,6 +3633,8 @@ function drawResultCanvas() {
   function stamp(x, y, s, r = 40) {
     g.save(); g.translate(x, y); g.rotate(-0.18);
     g.strokeStyle = RED; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+    if (LANG === 'en') { const t = T(s); txt(t, 0, r * 0.2, fit(t, r * 0.72, r * 1.65, MIN, 900), { a: 'center', w: 900, c: RED }); g.restore(); return; }
+    s = T(s);
     txt(s[0], 0, -5, r * 0.72, { a: 'center', w: 900, c: RED }); txt(s[1], 0, r * 0.7, r * 0.72, { a: 'center', w: 900, c: RED });
     g.restore();
   }
@@ -3626,9 +3656,9 @@ function drawResultCanvas() {
     txt('通　知　表', L, 80, 44, { w: 900 });
     txt(`第${d.plays}学期`, R, 78, 24, { a: 'right', w: 900 });
     if (lvl() >= 1) {   // 月額メンバーの印（題と学期の間の、あいている所）
-      g.font = `900 18px ${GOT}`; const t = '★ サポーター', w = g.measureText(t).width + 28;
-      g.fillStyle = '#e0a020'; g.beginPath(); g.roundRect(374 - w / 2, 50, w, 32, 16); g.fill();
-      txt(t, 374, 73, 18, { a: 'center', f: GOT, w: 900, c: '#fff' });
+      g.font = `900 18px ${GOT}`; const t = '★ サポーター', w = g.measureText(t).width + 28, bx = LANG === 'en' ? 408 : 374;
+      g.fillStyle = '#e0a020'; g.beginPath(); g.roundRect(bx - w / 2, 50, w, 32, 16); g.fill();
+      txt(t, bx, 73, 18, { a: 'center', f: GOT, w: 900, c: '#fff' });
     }
     txt(`私立 ${TITLE}`, L, 118, 18);   // 学校名＝タイトル（タイトルを変えると自動で変わる）
     txt('氏名', R - 150, 118, 18);
@@ -3642,7 +3672,7 @@ function drawResultCanvas() {
       const x = gx + (i % nc) * cw, y = gy + Math.floor(i / nc) * ch;
       box(x, y, cw, ch, 1.5);
       line(x + cw * 0.58, y, x + cw * 0.58, y + ch, 1);
-      txt(sub, x + (nc > 3 ? 8 : 14), y + ch / 2 + 8, nc > 3 ? fit(sub, 22, cw * 0.58 - 12, MIN, 900) : 22, { w: 900 });
+      txt(sub, x + (nc > 3 ? 8 : 14), y + ch / 2 + 8, nc > 3 || LANG ? fit(sub, 22, cw * 0.58 - (nc > 3 ? 12 : 18), MIN, 900) : 22, { w: 900 });
       const cx = x + cw * 0.79, cy = y + ch / 2;
       if (val === 5) { g.strokeStyle = RED; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 18, 0, Math.PI * 2); g.stroke(); }
       txt(String(val), cx, cy + 11, 30, { a: 'center', w: 900, c: val === 5 ? RED : INK });
@@ -3652,7 +3682,7 @@ function drawResultCanvas() {
     const ay = gy + ch * 2 + 34;
     heading('居眠りの記録', L, ay);
     const rc = d.record;
-    const cols = [['授業時数', `${rc.periods}時間`], ['起きていた時間', rc.awake], ['セーフ', `${rc.safeAll}回`], ['セーフ最高', `×${rc.safe}`],
+    const cols = [['授業時数', LANG ? String(rc.periods) : `${rc.periods}時間`], ['起きていた時間', rc.awake], ['セーフ', `${rc.safeAll}回`], ['セーフ最高', `×${rc.safe}`],
                   ['振り向かれた', `${rc.turns}回`], ['当てられた', `${rc.called}回`], ['正解', `${rc.correct}問`], ['小テスト', `${rc.test}回`]];
     const per = 4, acw = (R - L) / per, ach = 46;
     cols.forEach(([k, v], i) => {
@@ -3726,8 +3756,8 @@ function start() {
   audio();
   resetZoom();
   if (DEV.on) readDevPanel();   // 開発者メニューの設定を、S を作る前に読む（始める時限など）
-  playerName = cutName((el('nameInput').value || '').trim()) || '山田';   // 念のため、始めるときにも6文字で切る
-  store('inemuri-name', playerName);
+  playerName = cutName((el('nameInput').value || '').trim()) || NAME0;   // 念のため、始めるときにも6文字で切る
+  store('inemuri-name', playerName === NAME0 ? '山田' : playerName);
   clearMember(); loadRecords();   // おまけ：前の回の片づけと、これから遊ぶ時間割の記録
   Object.assign(S, { sleep: P.sleepStart, lid: 0, holding: false, period: DEV.start, closedTime: 0, driftBlink: 0, misses: 0,
     bubbleTimer: 0, floatTimer: 0, cueTimer: 0, timers: [], timetable: {}, phase: null, lastCause: '', groggy: 0, late: false,
