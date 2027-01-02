@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<script src="lang/lang.js?v=848de8d"></script>
+<script src="lang/lang.js?v=25b7fd5"></script>
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>うとうと学園</title>
 <!-- 検索やSNSで表示される説明・カード画像（公開先：https://gunhana.com/inemuri/） -->
@@ -679,6 +679,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   </div>
 </div>
 <div class="overlay ui" id="startScreen">
+  <div data-gh-member data-gh-top></div>
   <h1 id="titleText"></h1>
   <p>長押しで目を閉じると、眠気が下がる。<br>でも、先生に見られたらアウト。<br>当てられたら、すぐに答えろ。<br>時間割は、終わらない。</p>
   <label>先生に呼ばれる名前<br><input id="nameInput" maxlength="6" value="山田"><span class="nameNote">6文字まで</span></label>
@@ -688,7 +689,6 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   <div data-gh-lang></div>
   <!-- 月額メンバーのおまけ：机まわりの着せかえ・時間割（drawPerks が書く）と、合言葉の小さな入口（共通ファイルが出す） -->
   <div id="perks"></div>
-  <div data-gh-member></div>
   <div id="devPanel" class="hidden"></div>
 </div>
 <div class="overlay ui hidden" id="pauseScreen">
@@ -4450,7 +4450,7 @@ function drawPerks() {
   k.put(s, false);
 }
 function perkNote(need) {
-  el('perkNote').innerHTML = need >= 2 && lvl() === 1 ? 'ごはんプランのおまけです。' : '月額メンバー限定です。<br>下の「★ 月額メンバーの方はこちら」から。';
+  el('perkNote').innerHTML = need >= 2 && lvl() === 1 ? 'ごはんプランのおまけです。' : '月額メンバー限定です。<br>上の「★ 月額メンバーの方はこちら」から。';
   const door = document.querySelector('#startScreen [data-gh-member]');
   if (door) door.scrollIntoView({ block: 'nearest' });
 }
